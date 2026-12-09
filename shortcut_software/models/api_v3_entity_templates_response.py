@@ -1,0 +1,44 @@
+from __future__ import annotations
+
+from uuid import UUID
+
+from typing_extensions import TypedDict
+
+from ..core import RFC3339DateTime, SdkBaseModel
+from .story_contents_variant_okdkdj import StoryContentsVariantOkdkdj, StoryContentsVariantOkdkdjDict
+
+
+class ApiV3EntityTemplatesResponse(SdkBaseModel):
+    entity_type: str
+    """A string description of this resource."""
+
+    id: UUID
+    """The unique identifier for the entity template."""
+
+    created_at: RFC3339DateTime
+    """The time/date when the entity template was created."""
+
+    updated_at: RFC3339DateTime
+    """The time/date when the entity template was last updated."""
+
+    name: str
+    """The template's name."""
+
+    author_id: UUID
+    """The unique ID of the member who created the template."""
+
+    last_used_at: RFC3339DateTime
+    """The last time that someone created an entity using this template."""
+
+    story_contents: StoryContentsVariantOkdkdj
+
+
+class ApiV3EntityTemplatesResponseDict(TypedDict):
+    entity_type: str
+    id: UUID
+    created_at: RFC3339DateTime
+    updated_at: RFC3339DateTime
+    name: str
+    author_id: UUID
+    last_used_at: RFC3339DateTime
+    story_contents: StoryContentsVariantOkdkdjDict

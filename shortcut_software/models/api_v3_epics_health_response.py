@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+from uuid import UUID
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
+from .enums.status import StatusOrStr
+
+
+class ApiV3EpicsHealthResponse(SdkBaseModel):
+    entity_type: str
+    """A string description of this resource."""
+
+    author_id: Optional[UUID] = UNSET
+    """The ID of the permission who created or updated the Health record."""
+
+    epic_id: Optional[int] = UNSET
+    """The ID of the Epic associated with this Health record."""
+
+    objective_id: Optional[int] = UNSET
+    """The ID of the Objective associated with this Health record."""
+
+    updated_at: Optional[RFC3339DateTime] = UNSET
+    """The time that the Health record was updated."""
+
+    status: StatusOrStr
+    id: UUID | None
+    """The unique ID of the Health record."""
+
+    created_at: Optional[RFC3339DateTime] = UNSET
+    """The time that the Health record was created."""
+
+    text: Optional[str] = UNSET
+    """The text of the Health record."""
+
+
+class ApiV3EpicsHealthResponseDict(TypedDict):
+    entity_type: str
+    author_id: NotRequired[UUID]
+    epic_id: NotRequired[int]
+    objective_id: NotRequired[int]
+    updated_at: NotRequired[RFC3339DateTime]
+    status: StatusOrStr
+    id: UUID | None
+    created_at: NotRequired[RFC3339DateTime]
+    text: NotRequired[str]
