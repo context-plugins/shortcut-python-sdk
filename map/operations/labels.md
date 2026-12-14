@@ -2,7 +2,7 @@
 
 # Labels — operations
 
-Accessor: `client.labels` · Source: `shortcut_software/apis/labels.py` · 7 operations
+Accessor: `client.labels` · Source: `shortcut/apis/labels.py` · 7 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -10,20 +10,20 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /api/v3/labels`
 - **Auth**: `api_token`
-- **Signature**: `def create_label(body: ApiV3LabelsRequest | ApiV3LabelsRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def create_label(body: CreateLabelParams | CreateLabelParamsDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3LabelsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LabelsResponse, CreateLabelErrorBody]`
+- **Returns (parsed)**: `Label`
+- **Returns (raw)**: `ApiResult[Label, CreateLabelErrorBody]`
 - **Error**: `CreateLabelErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3LabelsRequest` | `shortcut_software/models/api_v3_labels_request.py` |
-| `ApiV3LabelsRequestDict` | `shortcut_software/models/api_v3_labels_request.py` |
-| `ApiV3LabelsResponse` | `shortcut_software/models/api_v3_labels_response.py` |
-| `CreateLabelErrorBody` | `shortcut_software/errors/create_label_error.py` |
+| `CreateLabelParams` | `shortcut/models/create_label_params.py` |
+| `CreateLabelParamsDict` | `shortcut/models/create_label_params.py` |
+| `Label` | `shortcut/models/label.py` |
+| `CreateLabelErrorBody` | `shortcut/errors/create_label_error.py` |
 
 ### client.labels.delete_label
 
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteLabelErrorBody` | `shortcut_software/errors/delete_label_error.py` |
+| `DeleteLabelErrorBody` | `shortcut/errors/delete_label_error.py` |
 
 ### client.labels.get_label
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_label(label_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `label_public_id`
 - **Params**: `label_public_id` — path `label-public-id`
-- **Returns (parsed)**: `ApiV3LabelsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LabelsResponse, GetLabelErrorBody]`
+- **Returns (parsed)**: `Label`
+- **Returns (raw)**: `ApiResult[Label, GetLabelErrorBody]`
 - **Error**: `GetLabelErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3LabelsResponse` | `shortcut_software/models/api_v3_labels_response.py` |
-| `GetLabelErrorBody` | `shortcut_software/errors/get_label_error.py` |
+| `Label` | `shortcut/models/label.py` |
+| `GetLabelErrorBody` | `shortcut/errors/get_label_error.py` |
 
 ### client.labels.list_label_epics
 
@@ -72,8 +72,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `EpicSlim` | `shortcut_software/models/epic_slim.py` |
-| `ListLabelEpicsErrorBody` | `shortcut_software/errors/list_label_epics_error.py` |
+| `EpicSlim` | `shortcut/models/epic_slim.py` |
+| `ListLabelEpicsErrorBody` | `shortcut/errors/list_label_epics_error.py` |
 
 ### client.labels.list_label_stories
 
@@ -89,8 +89,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StorySlim` | `shortcut_software/models/story_slim.py` |
-| `ListLabelStoriesErrorBody` | `shortcut_software/errors/list_label_stories_error.py` |
+| `StorySlim` | `shortcut/models/story_slim.py` |
+| `ListLabelStoriesErrorBody` | `shortcut/errors/list_label_stories_error.py` |
 
 ### client.labels.list_labels
 
@@ -105,8 +105,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Label` | `shortcut_software/models/label.py` |
-| `ListLabelsErrorBody` | `shortcut_software/errors/list_labels_error.py` |
+| `Label` | `shortcut/models/label.py` |
+| `ListLabelsErrorBody` | `shortcut/errors/list_labels_error.py` |
 
 ### client.labels.update_label
 
@@ -115,15 +115,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_label(label_public_id: int, body: UpdateLabel | UpdateLabelDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `label_public_id`, `body`
 - **Params**: `label_public_id` — path `label-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3LabelsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LabelsResponse, UpdateLabelErrorBody]`
+- **Returns (parsed)**: `Label`
+- **Returns (raw)**: `ApiResult[Label, UpdateLabelErrorBody]`
 - **Error**: `UpdateLabelErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateLabel` | `shortcut_software/models/update_label.py` |
-| `UpdateLabelDict` | `shortcut_software/models/update_label.py` |
-| `ApiV3LabelsResponse` | `shortcut_software/models/api_v3_labels_response.py` |
-| `UpdateLabelErrorBody` | `shortcut_software/errors/update_label_error.py` |
+| `UpdateLabel` | `shortcut/models/update_label.py` |
+| `UpdateLabelDict` | `shortcut/models/update_label.py` |
+| `Label` | `shortcut/models/label.py` |
+| `UpdateLabelErrorBody` | `shortcut/errors/update_label_error.py` |
 

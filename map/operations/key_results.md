@@ -2,7 +2,7 @@
 
 # KeyResults — operations
 
-Accessor: `client.key_results` · Source: `shortcut_software/apis/key_results.py` · 2 operations
+Accessor: `client.key_results` · Source: `shortcut/apis/key_results.py` · 2 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,8 +20,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `KeyResult` | `shortcut_software/models/key_result.py` |
-| `GetKeyResultErrorBody` | `shortcut_software/errors/get_key_result_error.py` |
+| `KeyResult` | `shortcut/models/key_result.py` |
+| `GetKeyResultErrorBody` | `shortcut/errors/get_key_result_error.py` |
 
 ### client.key_results.update_key_result
 
@@ -37,8 +37,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UpdateKeyResult` | `shortcut_software/models/update_key_result.py` |
-| `UpdateKeyResultDict` | `shortcut_software/models/update_key_result.py` |
-| `KeyResult` | `shortcut_software/models/key_result.py` |
-| `UpdateKeyResultErrorBody` | `shortcut_software/errors/update_key_result_error.py` |
+| `UpdateKeyResult` | `shortcut/models/update_key_result.py` |
+| `UpdateKeyResultDict` | `shortcut/models/update_key_result.py` |
+| `KeyResult` | `shortcut/models/key_result.py` |
+| `UpdateKeyResultErrorBody` | `shortcut/errors/update_key_result_error.py` |
 

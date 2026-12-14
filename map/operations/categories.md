@@ -2,7 +2,7 @@
 
 # Categories — operations
 
-Accessor: `client.categories` · Source: `shortcut_software/apis/categories.py` · 7 operations
+Accessor: `client.categories` · Source: `shortcut/apis/categories.py` · 7 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -13,17 +13,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_category(body: CreateCategory | CreateCategoryDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3CategoriesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3CategoriesResponse, CreateCategoryErrorBody]`
+- **Returns (parsed)**: `Category`
+- **Returns (raw)**: `ApiResult[Category, CreateCategoryErrorBody]`
 - **Error**: `CreateCategoryErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CreateCategory` | `shortcut_software/models/create_category.py` |
-| `CreateCategoryDict` | `shortcut_software/models/create_category.py` |
-| `ApiV3CategoriesResponse` | `shortcut_software/models/api_v3_categories_response.py` |
-| `CreateCategoryErrorBody` | `shortcut_software/errors/create_category_error.py` |
+| `CreateCategory` | `shortcut/models/create_category.py` |
+| `CreateCategoryDict` | `shortcut/models/create_category.py` |
+| `Category` | `shortcut/models/category.py` |
+| `CreateCategoryErrorBody` | `shortcut/errors/create_category_error.py` |
 
 ### client.categories.delete_category
 
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteCategoryErrorBody` | `shortcut_software/errors/delete_category_error.py` |
+| `DeleteCategoryErrorBody` | `shortcut/errors/delete_category_error.py` |
 
 ### client.categories.get_category
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_category(category_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `category_public_id`
 - **Params**: `category_public_id` — path `category-public-id`
-- **Returns (parsed)**: `ApiV3CategoriesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3CategoriesResponse, GetCategoryErrorBody]`
+- **Returns (parsed)**: `Category`
+- **Returns (raw)**: `ApiResult[Category, GetCategoryErrorBody]`
 - **Error**: `GetCategoryErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3CategoriesResponse` | `shortcut_software/models/api_v3_categories_response.py` |
-| `GetCategoryErrorBody` | `shortcut_software/errors/get_category_error.py` |
+| `Category` | `shortcut/models/category.py` |
+| `GetCategoryErrorBody` | `shortcut/errors/get_category_error.py` |
 
 ### client.categories.list_categories
 
@@ -70,8 +70,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Category` | `shortcut_software/models/category.py` |
-| `ListCategoriesErrorBody` | `shortcut_software/errors/list_categories_error.py` |
+| `Category` | `shortcut/models/category.py` |
+| `ListCategoriesErrorBody` | `shortcut/errors/list_categories_error.py` |
 
 ### client.categories.list_category_milestones
 
@@ -87,8 +87,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Milestone` | `shortcut_software/models/milestone.py` |
-| `ListCategoryMilestonesErrorBody` | `shortcut_software/errors/list_category_milestones_error.py` |
+| `Milestone` | `shortcut/models/milestone.py` |
+| `ListCategoryMilestonesErrorBody` | `shortcut/errors/list_category_milestones_error.py` |
 
 ### client.categories.list_category_objectives
 
@@ -104,8 +104,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Milestone` | `shortcut_software/models/milestone.py` |
-| `ListCategoryObjectivesErrorBody` | `shortcut_software/errors/list_category_objectives_error.py` |
+| `Milestone` | `shortcut/models/milestone.py` |
+| `ListCategoryObjectivesErrorBody` | `shortcut/errors/list_category_objectives_error.py` |
 
 ### client.categories.update_category
 
@@ -114,15 +114,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_category(category_public_id: int, body: UpdateCategory | UpdateCategoryDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `category_public_id`, `body`
 - **Params**: `category_public_id` — path `category-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3CategoriesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3CategoriesResponse, UpdateCategoryErrorBody]`
+- **Returns (parsed)**: `Category`
+- **Returns (raw)**: `ApiResult[Category, UpdateCategoryErrorBody]`
 - **Error**: `UpdateCategoryErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateCategory` | `shortcut_software/models/update_category.py` |
-| `UpdateCategoryDict` | `shortcut_software/models/update_category.py` |
-| `ApiV3CategoriesResponse` | `shortcut_software/models/api_v3_categories_response.py` |
-| `UpdateCategoryErrorBody` | `shortcut_software/errors/update_category_error.py` |
+| `UpdateCategory` | `shortcut/models/update_category.py` |
+| `UpdateCategoryDict` | `shortcut/models/update_category.py` |
+| `Category` | `shortcut/models/category.py` |
+| `UpdateCategoryErrorBody` | `shortcut/errors/update_category_error.py` |
 

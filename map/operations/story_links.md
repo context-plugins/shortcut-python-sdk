@@ -2,7 +2,7 @@
 
 # StoryLinks — operations
 
-Accessor: `client.story_links` · Source: `shortcut_software/apis/story_links.py` · 4 operations
+Accessor: `client.story_links` · Source: `shortcut/apis/story_links.py` · 4 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -13,17 +13,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_story_link(body: CreateStoryLink | CreateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3StoryLinksResponse`
-- **Returns (raw)**: `ApiResult[ApiV3StoryLinksResponse, CreateStoryLinkErrorBody]`
+- **Returns (parsed)**: `StoryLink`
+- **Returns (raw)**: `ApiResult[StoryLink, CreateStoryLinkErrorBody]`
 - **Error**: `CreateStoryLinkErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CreateStoryLink` | `shortcut_software/models/create_story_link.py` |
-| `CreateStoryLinkDict` | `shortcut_software/models/create_story_link.py` |
-| `ApiV3StoryLinksResponse` | `shortcut_software/models/api_v3_story_links_response.py` |
-| `CreateStoryLinkErrorBody` | `shortcut_software/errors/create_story_link_error.py` |
+| `CreateStoryLink` | `shortcut/models/create_story_link.py` |
+| `CreateStoryLinkDict` | `shortcut/models/create_story_link.py` |
+| `StoryLink` | `shortcut/models/story_link.py` |
+| `CreateStoryLinkErrorBody` | `shortcut/errors/create_story_link_error.py` |
 
 ### client.story_links.delete_story_link
 
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteStoryLinkErrorBody` | `shortcut_software/errors/delete_story_link_error.py` |
+| `DeleteStoryLinkErrorBody` | `shortcut/errors/delete_story_link_error.py` |
 
 ### client.story_links.get_story_link
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_story_link(story_link_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `story_link_public_id`
 - **Params**: `story_link_public_id` — path `story-link-public-id`
-- **Returns (parsed)**: `ApiV3StoryLinksResponse`
-- **Returns (raw)**: `ApiResult[ApiV3StoryLinksResponse, GetStoryLinkErrorBody]`
+- **Returns (parsed)**: `StoryLink`
+- **Returns (raw)**: `ApiResult[StoryLink, GetStoryLinkErrorBody]`
 - **Error**: `GetStoryLinkErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3StoryLinksResponse` | `shortcut_software/models/api_v3_story_links_response.py` |
-| `GetStoryLinkErrorBody` | `shortcut_software/errors/get_story_link_error.py` |
+| `StoryLink` | `shortcut/models/story_link.py` |
+| `GetStoryLinkErrorBody` | `shortcut/errors/get_story_link_error.py` |
 
 ### client.story_links.update_story_link
 
@@ -65,15 +65,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_story_link(story_link_public_id: int, body: UpdateStoryLink | UpdateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `story_link_public_id`, `body`
 - **Params**: `story_link_public_id` — path `story-link-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3StoryLinksResponse`
-- **Returns (raw)**: `ApiResult[ApiV3StoryLinksResponse, UpdateStoryLinkErrorBody]`
+- **Returns (parsed)**: `StoryLink`
+- **Returns (raw)**: `ApiResult[StoryLink, UpdateStoryLinkErrorBody]`
 - **Error**: `UpdateStoryLinkErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateStoryLink` | `shortcut_software/models/update_story_link.py` |
-| `UpdateStoryLinkDict` | `shortcut_software/models/update_story_link.py` |
-| `ApiV3StoryLinksResponse` | `shortcut_software/models/api_v3_story_links_response.py` |
-| `UpdateStoryLinkErrorBody` | `shortcut_software/errors/update_story_link_error.py` |
+| `UpdateStoryLink` | `shortcut/models/update_story_link.py` |
+| `UpdateStoryLinkDict` | `shortcut/models/update_story_link.py` |
+| `StoryLink` | `shortcut/models/story_link.py` |
+| `UpdateStoryLinkErrorBody` | `shortcut/errors/update_story_link_error.py` |
 

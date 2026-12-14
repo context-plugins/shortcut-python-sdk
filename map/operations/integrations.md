@@ -2,7 +2,7 @@
 
 # Integrations — operations
 
-Accessor: `client.integrations` · Source: `shortcut_software/apis/integrations.py` · 3 operations
+Accessor: `client.integrations` · Source: `shortcut/apis/integrations.py` · 3 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,9 +20,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CreateGenericIntegration` | `shortcut_software/models/create_generic_integration.py` |
-| `CreateGenericIntegrationDict` | `shortcut_software/models/create_generic_integration.py` |
-| `CreateGenericIntegrationErrorBody` | `shortcut_software/errors/create_generic_integration_error.py` |
+| `CreateGenericIntegration` | `shortcut/models/create_generic_integration.py` |
+| `CreateGenericIntegrationDict` | `shortcut/models/create_generic_integration.py` |
+| `CreateGenericIntegrationErrorBody` | `shortcut/errors/create_generic_integration_error.py` |
 
 ### client.integrations.delete_generic_integration
 
@@ -38,7 +38,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteGenericIntegrationErrorBody` | `shortcut_software/errors/delete_generic_integration_error.py` |
+| `DeleteGenericIntegrationErrorBody` | `shortcut/errors/delete_generic_integration_error.py` |
 
 ### client.integrations.get_generic_integration
 
@@ -54,5 +54,5 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `GetGenericIntegrationErrorBody` | `shortcut_software/errors/get_generic_integration_error.py` |
+| `GetGenericIntegrationErrorBody` | `shortcut/errors/get_generic_integration_error.py` |
 

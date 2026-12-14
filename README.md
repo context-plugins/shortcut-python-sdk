@@ -1,8 +1,8 @@
-# Shortcut Software SDK
+# Shortcut SDK
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url] [![Python 3.10+][python-badge]][python-url]
 
-The Shortcut Software SDK for Python provides access to the Shortcut Software REST APIs from Python applications.
+The Shortcut SDK for Python provides access to the Shortcut REST APIs from Python applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated
@@ -15,7 +15,7 @@ Shortcut API
 
 ## Installation
 
-Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../shortcut-software` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
+Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../shortcut` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
 
 ```bash
 pip install <path-to-sdk>
@@ -35,36 +35,36 @@ poetry add <path-to-sdk>
 
 ### Synchronous client
 
-Construct `ShortcutSoftwareClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
+Construct `ShortcutClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
 
 ```python
-from shortcut_software import ShortcutSoftwareClient
+from shortcut import ShortcutClient
 
-client = ShortcutSoftwareClient(api_token="YOUR_API_KEY")
+client = ShortcutClient(api_token="YOUR_API_KEY")
 
 # TODO: call endpoints here -- see api-reference.md
 
 client.close()
 ```
 
-Alternatively, scope it -- `with ShortcutSoftwareClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
+Alternatively, scope it -- `with ShortcutClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
 
-`Client` is exported as an alias of `ShortcutSoftwareClient`, so `from shortcut_software import Client` also works.
+`Client` is exported as an alias of `ShortcutClient`, so `from shortcut import Client` also works.
 
 The SDK accepts every model-typed input in two interchangeable spellings, both type-checked: the typed model, or a plain dict with the same keys -- the `OrDict` and `Model | ModelDict` unions in the [SDK map](sdk-map.md). Pick whichever suits the call site: the dict form needs no import, while the model form adds a keyword-checked constructor and editor completion.
 
 ### Asynchronous client
 
-`AsyncShortcutSoftwareClient` mirrors `ShortcutSoftwareClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
+`AsyncShortcutClient` mirrors `ShortcutClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
 
 ```python
 from asyncio import run
 
-from shortcut_software import AsyncShortcutSoftwareClient
+from shortcut import AsyncShortcutClient
 
 
 async def main() -> None:
-    client = AsyncShortcutSoftwareClient(api_token="YOUR_API_KEY")
+    client = AsyncShortcutClient(api_token="YOUR_API_KEY")
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
 
@@ -72,7 +72,7 @@ async def main() -> None:
 run(main())
 ```
 
-Alternatively, scope it -- `async with AsyncShortcutSoftwareClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
+Alternatively, scope it -- `async with AsyncShortcutClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
 
 `AsyncClient` is the exported alias. Each client accepts **only** its own transport argument; passing the other's is a `TypeError` at runtime and an error under mypy.
 
@@ -93,9 +93,9 @@ Both API references carry every one of the 143 operations, with a sync and an as
 
 Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
 
-- **A function instead of a value.** `api_token` also takes a function, called on every request. On `AsyncShortcutSoftwareClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A function instead of a value.** `api_token` also takes a function, called on every request. On `AsyncShortcutClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
 - **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
-- **From the environment.** A keyword left unset is read from the environment when the client is built: `api_token` from `SHORTCUT_SOFTWARE_API_TOKEN`. A blank variable counts as unset, and a value passed in code always wins.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `api_token` from `SHORTCUT_API_TOKEN`. A blank variable counts as unset, and a value passed in code always wins.
 
 ## SDK map
 
@@ -108,7 +108,7 @@ Consult the map before scanning or grepping the source: it answers call-level co
 Everything the SDK raises for a call derives from `SdkError`, which names the call as `method` and `url` (the path, never the query); the underlying exception is `__cause__`. No message carries a response body. The raw variant (`.with_raw_response`) returns an error status as a `Failure` instead of raising `ApiError`; the rest of the family raises in both modes.
 
 ```python
-from shortcut_software.core import ApiError, SdkConnectionError, SdkError
+from shortcut.core import ApiError, SdkConnectionError, SdkError
 
 try:
     response = client.categories.create_category(CreateCategory(name="some example string"))
@@ -139,24 +139,24 @@ Your own cancellation is never wrapped, and a value the SDK refuses before sendi
 
 ## Logging
 
-The SDK logs every HTTP exchange through Python's standard `logging` module, under the `shortcut_software` logger, and configures nothing itself: with no logging set up, nothing is printed unless `SHORTCUT_SOFTWARE_LOG` is set. Turn it on as for any library:
+The SDK logs every HTTP exchange through Python's standard `logging` module, under the `shortcut` logger, and configures nothing itself: with no logging set up, nothing is printed unless `SHORTCUT_LOG` is set. Turn it on as for any library:
 
 ```python
 import logging
 
 logging.basicConfig()  # your application's handler; the root stays at WARNING
-logging.getLogger("shortcut_software").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
+logging.getLogger("shortcut").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
 ```
 
-Or set one environment variable before the process starts, for a run you cannot edit: `SHORTCUT_SOFTWARE_LOG=info` writes the request and response lines, `SHORTCUT_SOFTWARE_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
+Or set one environment variable before the process starts, for a run you cannot edit: `SHORTCUT_LOG=info` writes the request and response lines, `SHORTCUT_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
 
-Choose the detail with `logging_options`, a `LoggingOptions` from `shortcut_software.core`:
+Choose the detail with `logging_options`, a `LoggingOptions` from `shortcut.core`:
 
 ```python
-from shortcut_software import ShortcutSoftwareClient
-from shortcut_software.core import LoggingOptions
+from shortcut import ShortcutClient
+from shortcut.core import LoggingOptions
 
-client = ShortcutSoftwareClient(
+client = ShortcutClient(
     logging_options=LoggingOptions(log_request_headers=True, log_response_headers=True, log_request_body=True)
 )
 ```
@@ -183,8 +183,8 @@ A hook is your code run on every attempt of every request. `before_request` gets
 ```python
 from dataclasses import replace
 
-from shortcut_software import ShortcutSoftwareClient
-from shortcut_software.core import HookContext, HttpRequest, HttpResponse, SdkHook
+from shortcut import ShortcutClient
+from shortcut.core import HookContext, HttpRequest, HttpResponse, SdkHook
 
 
 # new_traceparent() and record() stand for your own tracer and metrics sink.
@@ -197,7 +197,7 @@ class Tracing(SdkHook):
         return response
 
 
-client = ShortcutSoftwareClient(hooks=[Tracing()])
+client = ShortcutClient(hooks=[Tracing()])
 
 
 # Or plain functions, with nothing to subclass:
@@ -210,7 +210,7 @@ def print_status(response: HttpResponse, context: HookContext) -> HttpResponse:
     return response
 
 
-client = ShortcutSoftwareClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
+client = ShortcutClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
 ```
 
 A single call adds its own the same way, `request_options={"hooks": {"on_request": [add_tenant]}}` or `{"hooks": [Tracing()]}`: they run after the client's, never instead of them.
@@ -219,18 +219,18 @@ A single call adds its own the same way, `request_options={"hooks": {"on_request
 
 **When they run.** On every attempt, retries included, after authentication: the client's hooks, then the call's.
 
-**On `AsyncShortcutSoftwareClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
+**On `AsyncShortcutClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
 
 **Changing the response.** The retry decision and the result read the response the last hook returns; the log line shows what the server sent. A hook that reads the body must return a response that still carries it, and one that returns a different response must close the original or keep it inside.
 
 ## Best Practices
 
 > [!TIP]
-> Use a **single `ShortcutSoftwareClient` instance** for the lifetime of your application and reuse it across
+> Use a **single `ShortcutClient` instance** for the lifetime of your application and reuse it across
 > all requests. Each instance owns its own connection pool, so an instance per request forfeits
 > connection reuse and leaks pools that are never closed.
 
-Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with ShortcutSoftwareClient() as client:` / `async with AsyncShortcutSoftwareClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
+Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with ShortcutClient() as client:` / `async with AsyncShortcutClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
 
 **Retries are on by default**: a failed idempotent request — a retryable status or no response at all — is sent again up to three times before the call gives up. Pass `retry_options=0` to turn it off, for instance in a test that stubs an error response; the policy and its defaults are under **Retries** in the SDK map.
 

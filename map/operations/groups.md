@@ -2,7 +2,7 @@
 
 # Groups — operations
 
-Accessor: `client.groups` · Source: `shortcut_software/apis/groups.py` · 5 operations
+Accessor: `client.groups` · Source: `shortcut/apis/groups.py` · 5 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -13,18 +13,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_group(body: CreateGroup | CreateGroupDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3GroupsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3GroupsResponse, CreateGroupErrorBody]`
+- **Returns (parsed)**: `Group`
+- **Returns (raw)**: `ApiResult[Group, CreateGroupErrorBody]`
 - **Error**: `CreateGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `UnusableEntitlementError` [403] · `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CreateGroup` | `shortcut_software/models/create_group.py` |
-| `CreateGroupDict` | `shortcut_software/models/create_group.py` |
-| `ApiV3GroupsResponse` | `shortcut_software/models/api_v3_groups_response.py` |
-| `CreateGroupErrorBody` | `shortcut_software/errors/create_group_error.py` |
-| `UnusableEntitlementError` | `shortcut_software/models/unusable_entitlement_error.py` |
+| `CreateGroup` | `shortcut/models/create_group.py` |
+| `CreateGroupDict` | `shortcut/models/create_group.py` |
+| `Group` | `shortcut/models/group.py` |
+| `CreateGroupErrorBody` | `shortcut/errors/create_group_error.py` |
+| `UnusableEntitlementError` | `shortcut/models/unusable_entitlement_error.py` |
 
 ### client.groups.get_group
 
@@ -33,15 +33,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_group(group_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `group_public_id`
 - **Params**: `group_public_id` — path `group-public-id`
-- **Returns (parsed)**: `ApiV3GroupsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3GroupsResponse, GetGroupErrorBody]`
+- **Returns (parsed)**: `Group`
+- **Returns (raw)**: `ApiResult[Group, GetGroupErrorBody]`
 - **Error**: `GetGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3GroupsResponse` | `shortcut_software/models/api_v3_groups_response.py` |
-| `GetGroupErrorBody` | `shortcut_software/errors/get_group_error.py` |
+| `Group` | `shortcut/models/group.py` |
+| `GetGroupErrorBody` | `shortcut/errors/get_group_error.py` |
 
 ### client.groups.list_group_stories
 
@@ -57,8 +57,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StorySlim` | `shortcut_software/models/story_slim.py` |
-| `ListGroupStoriesErrorBody` | `shortcut_software/errors/list_group_stories_error.py` |
+| `StorySlim` | `shortcut/models/story_slim.py` |
+| `ListGroupStoriesErrorBody` | `shortcut/errors/list_group_stories_error.py` |
 
 ### client.groups.list_groups
 
@@ -73,8 +73,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Group` | `shortcut_software/models/group.py` |
-| `ListGroupsErrorBody` | `shortcut_software/errors/list_groups_error.py` |
+| `Group` | `shortcut/models/group.py` |
+| `ListGroupsErrorBody` | `shortcut/errors/list_groups_error.py` |
 
 ### client.groups.update_group
 
@@ -83,16 +83,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_group(group_public_id: UUID, body: UpdateGroup | UpdateGroupDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `group_public_id`, `body`
 - **Params**: `group_public_id` — path `group-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3GroupsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3GroupsResponse, UpdateGroupErrorBody]`
+- **Returns (parsed)**: `Group`
+- **Returns (raw)**: `ApiResult[Group, UpdateGroupErrorBody]`
 - **Error**: `UpdateGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `UnusableEntitlementError` [403] · `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateGroup` | `shortcut_software/models/update_group.py` |
-| `UpdateGroupDict` | `shortcut_software/models/update_group.py` |
-| `ApiV3GroupsResponse` | `shortcut_software/models/api_v3_groups_response.py` |
-| `UpdateGroupErrorBody` | `shortcut_software/errors/update_group_error.py` |
-| `UnusableEntitlementError` | `shortcut_software/models/unusable_entitlement_error.py` |
+| `UpdateGroup` | `shortcut/models/update_group.py` |
+| `UpdateGroupDict` | `shortcut/models/update_group.py` |
+| `Group` | `shortcut/models/group.py` |
+| `UpdateGroupErrorBody` | `shortcut/errors/update_group_error.py` |
+| `UnusableEntitlementError` | `shortcut/models/unusable_entitlement_error.py` |
 

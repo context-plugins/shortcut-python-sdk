@@ -2,7 +2,7 @@
 
 # Documents — operations
 
-Accessor: `client.documents` · Source: `shortcut_software/apis/documents.py` · 8 operations
+Accessor: `client.documents` · Source: `shortcut/apis/documents.py` · 8 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,19 +20,19 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CreateDoc` | `shortcut_software/models/create_doc.py` |
-| `CreateDocDict` | `shortcut_software/models/create_doc.py` |
-| `DocSlim` | `shortcut_software/models/doc_slim.py` |
-| `CreateDocErrorBody` | `shortcut_software/errors/create_doc_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `CreateDoc` | `shortcut/models/create_doc.py` |
+| `CreateDocDict` | `shortcut/models/create_doc.py` |
+| `DocSlim` | `shortcut/models/doc_slim.py` |
+| `CreateDocErrorBody` | `shortcut/errors/create_doc_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.delete_doc
 
 - **Route**: `DELETE /api/v3/documents/{doc-public-id}`
 - **Auth**: `api_token`
-- **Signature**: `def delete_doc(doc_public_id: UUID, content_type: ContentTypeOrStr, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `doc_public_id`, `content_type`
-- **Params**: `doc_public_id` — path `doc-public-id` · `content_type` — header `Content-Type`
+- **Signature**: `def delete_doc(doc_public_id: UUID, body: GetDoc | GetDocDict, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `doc_public_id`, `body`
+- **Params**: `doc_public_id` — path `doc-public-id` · `body` — JSON body
 - **Returns (parsed)**: `None`
 - **Returns (raw)**: `ApiResult[None, DeleteDocErrorBody]`
 - **Error**: `DeleteDocErrorBody` — **Case A (typed)**
@@ -40,15 +40,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ContentTypeOrStr` | `shortcut_software/models/enums/content_type.py` |
-| `DeleteDocErrorBody` | `shortcut_software/errors/delete_doc_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `GetDoc` | `shortcut/models/get_doc.py` |
+| `GetDocDict` | `shortcut/models/get_doc.py` |
+| `DeleteDocErrorBody` | `shortcut/errors/delete_doc_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.get_doc
 
 - **Route**: `GET /api/v3/documents/{doc-public-id}`
 - **Auth**: `api_token`
-- **Signature**: `def get_doc(doc_public_id: UUID, *, content_format: ContentFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_doc(doc_public_id: UUID, *, content_format: ContentFormatGetDocOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `doc_public_id`
 - **Params**: `doc_public_id` — path `doc-public-id` · `content_format` — query
 - **Returns (parsed)**: `Doc`
@@ -58,10 +59,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ContentFormatOrStr` | `shortcut_software/models/enums/content_format.py` |
-| `Doc` | `shortcut_software/models/doc.py` |
-| `GetDocErrorBody` | `shortcut_software/errors/get_doc_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `ContentFormatGetDocOrStr` | `shortcut/models/enums/content_format_get_doc.py` |
+| `Doc` | `shortcut/models/doc.py` |
+| `GetDocErrorBody` | `shortcut/errors/get_doc_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.link_document_to_epic
 
@@ -77,9 +78,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `LinkDocumentToEpicErrorBody` | `shortcut_software/errors/link_document_to_epic_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
-| `UnprocessableError` | `shortcut_software/models/unprocessable_error.py` |
+| `LinkDocumentToEpicErrorBody` | `shortcut/errors/link_document_to_epic_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
+| `UnprocessableError` | `shortcut/models/unprocessable_error.py` |
 
 ### client.documents.list_docs
 
@@ -93,9 +94,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DocSlim` | `shortcut_software/models/doc_slim.py` |
-| `ListDocsErrorBody` | `shortcut_software/errors/list_docs_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `DocSlim` | `shortcut/models/doc_slim.py` |
+| `ListDocsErrorBody` | `shortcut/errors/list_docs_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.list_document_epics
 
@@ -111,9 +112,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `EpicSlim` | `shortcut_software/models/epic_slim.py` |
-| `ListDocumentEpicsErrorBody` | `shortcut_software/errors/list_document_epics_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `EpicSlim` | `shortcut/models/epic_slim.py` |
+| `ListDocumentEpicsErrorBody` | `shortcut/errors/list_document_epics_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.unlink_document_from_epic
 
@@ -129,8 +130,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UnlinkDocumentFromEpicErrorBody` | `shortcut_software/errors/unlink_document_from_epic_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `UnlinkDocumentFromEpicErrorBody` | `shortcut/errors/unlink_document_from_epic_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.documents.update_doc
 
@@ -146,9 +147,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UpdateDoc` | `shortcut_software/models/update_doc.py` |
-| `UpdateDocDict` | `shortcut_software/models/update_doc.py` |
-| `Doc` | `shortcut_software/models/doc.py` |
-| `UpdateDocErrorBody` | `shortcut_software/errors/update_doc_error.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `UpdateDoc` | `shortcut/models/update_doc.py` |
+| `UpdateDocDict` | `shortcut/models/update_doc.py` |
+| `Doc` | `shortcut/models/doc.py` |
+| `UpdateDocErrorBody` | `shortcut/errors/update_doc_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 

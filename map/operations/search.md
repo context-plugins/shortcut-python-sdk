@@ -2,7 +2,7 @@
 
 # Search — operations
 
-Accessor: `client.search` · Source: `shortcut_software/apis/search.py` · 7 operations
+Accessor: `client.search` · Source: `shortcut/apis/search.py` · 7 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -10,21 +10,21 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /api/v3/search`
 - **Auth**: `api_token`
-- **Signature**: `def search(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchResponse, SearchErrorBody]`
+- **Returns (parsed)**: `SearchResults`
+- **Returns (raw)**: `ApiResult[SearchResults, SearchErrorBody]`
 - **Error**: `SearchErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3Search400ErrorSearch` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchResponse` | `shortcut_software/models/api_v3_search_response.py` |
-| `SearchErrorBody` | `shortcut_software/errors/search_error.py` |
-| `ApiV3Search400ErrorSearch` | `shortcut_software/models/api_v3_search400_error_search.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `SearchResults` | `shortcut/models/search_results.py` |
+| `SearchErrorBody` | `shortcut/errors/search_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 
 ### client.search.search_documents
 
@@ -33,115 +33,115 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def search_documents(title: str, *, archived: bool | None = None, created_by_me: bool | None = None, followed_by_me: bool | None = None, page_size: int | None = None, next_: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `title`
 - **Params**: `title` — query · `archived` — query · `created_by_me` — query · `followed_by_me` — query · `page_size` — query · `next_` — query `next`
-- **Returns (parsed)**: `ApiV3SearchDocumentsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchDocumentsResponse, SearchDocumentsErrorBody]`
+- **Returns (parsed)**: `DocSearchResults`
+- **Returns (raw)**: `ApiResult[DocSearchResults, SearchDocumentsErrorBody]`
 - **Error**: `SearchDocumentsErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchDocuments400ErrorSearchDocuments` [400] · `DisabledFeatureError` [403] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `DisabledFeatureError` [403] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3SearchDocumentsResponse` | `shortcut_software/models/api_v3_search_documents_response.py` |
-| `SearchDocumentsErrorBody` | `shortcut_software/errors/search_documents_error.py` |
-| `ApiV3SearchDocuments400ErrorSearchDocuments` | `shortcut_software/models/api_v3_search_documents400_error_search_documents.py` |
-| `DisabledFeatureError` | `shortcut_software/models/disabled_feature_error.py` |
+| `DocSearchResults` | `shortcut/models/doc_search_results.py` |
+| `SearchDocumentsErrorBody` | `shortcut/errors/search_documents_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
+| `DisabledFeatureError` | `shortcut/models/disabled_feature_error.py` |
 
 ### client.search.search_epics
 
 - **Route**: `GET /api/v3/search/epics`
 - **Auth**: `api_token`
-- **Signature**: `def search_epics(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_epics(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchEpicsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchEpicsResponse, SearchEpicsErrorBody]`
+- **Returns (parsed)**: `EpicSearchResults`
+- **Returns (raw)**: `ApiResult[EpicSearchResults, SearchEpicsErrorBody]`
 - **Error**: `SearchEpicsErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchEpics400ErrorSearchEpics` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchEpicsResponse` | `shortcut_software/models/api_v3_search_epics_response.py` |
-| `SearchEpicsErrorBody` | `shortcut_software/errors/search_epics_error.py` |
-| `ApiV3SearchEpics400ErrorSearchEpics` | `shortcut_software/models/api_v3_search_epics400_error_search_epics.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `EpicSearchResults` | `shortcut/models/epic_search_results.py` |
+| `SearchEpicsErrorBody` | `shortcut/errors/search_epics_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 
 ### client.search.search_iterations
 
 - **Route**: `GET /api/v3/search/iterations`
 - **Auth**: `api_token`
-- **Signature**: `def search_iterations(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_iterations(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchIterationsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchIterationsResponse, SearchIterationsErrorBody]`
+- **Returns (parsed)**: `IterationSearchResults`
+- **Returns (raw)**: `ApiResult[IterationSearchResults, SearchIterationsErrorBody]`
 - **Error**: `SearchIterationsErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchIterations400ErrorSearchIterations` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchIterationsResponse` | `shortcut_software/models/api_v3_search_iterations_response.py` |
-| `SearchIterationsErrorBody` | `shortcut_software/errors/search_iterations_error.py` |
-| `ApiV3SearchIterations400ErrorSearchIterations` | `shortcut_software/models/api_v3_search_iterations400_error_search_iterations.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `IterationSearchResults` | `shortcut/models/iteration_search_results.py` |
+| `SearchIterationsErrorBody` | `shortcut/errors/search_iterations_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 
 ### client.search.search_milestones
 
 - **Route**: `GET /api/v3/search/milestones`
 - **Auth**: `api_token`
-- **Signature**: `def search_milestones(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_milestones(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchMilestonesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchMilestonesResponse, SearchMilestonesErrorBody]`
+- **Returns (parsed)**: `ObjectiveSearchResults`
+- **Returns (raw)**: `ApiResult[ObjectiveSearchResults, SearchMilestonesErrorBody]`
 - **Error**: `SearchMilestonesErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchMilestones400ErrorSearchMilestones` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchMilestonesResponse` | `shortcut_software/models/api_v3_search_milestones_response.py` |
-| `SearchMilestonesErrorBody` | `shortcut_software/errors/search_milestones_error.py` |
-| `ApiV3SearchMilestones400ErrorSearchMilestones` | `shortcut_software/models/api_v3_search_milestones400_error_search_milestones.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `ObjectiveSearchResults` | `shortcut/models/objective_search_results.py` |
+| `SearchMilestonesErrorBody` | `shortcut/errors/search_milestones_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 
 ### client.search.search_objectives
 
 - **Route**: `GET /api/v3/search/objectives`
 - **Auth**: `api_token`
-- **Signature**: `def search_objectives(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_objectives(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchObjectivesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchObjectivesResponse, SearchObjectivesErrorBody]`
+- **Returns (parsed)**: `ObjectiveSearchResults`
+- **Returns (raw)**: `ApiResult[ObjectiveSearchResults, SearchObjectivesErrorBody]`
 - **Error**: `SearchObjectivesErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchObjectives400ErrorSearchObjectives` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchObjectivesResponse` | `shortcut_software/models/api_v3_search_objectives_response.py` |
-| `SearchObjectivesErrorBody` | `shortcut_software/errors/search_objectives_error.py` |
-| `ApiV3SearchObjectives400ErrorSearchObjectives` | `shortcut_software/models/api_v3_search_objectives400_error_search_objectives.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `ObjectiveSearchResults` | `shortcut/models/objective_search_results.py` |
+| `SearchObjectivesErrorBody` | `shortcut/errors/search_objectives_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 
 ### client.search.search_stories
 
 - **Route**: `GET /api/v3/search/stories`
 - **Auth**: `api_token`
-- **Signature**: `def search_stories(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_stories(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
 - **Params**: `query` — query · `page_size` — query · `detail` — query · `next_` — query `next` · `entity_types` — query
-- **Returns (parsed)**: `ApiV3SearchStoriesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3SearchStoriesResponse, SearchStoriesErrorBody]`
+- **Returns (parsed)**: `StorySearchResults`
+- **Returns (raw)**: `ApiResult[StorySearchResults, SearchStoriesErrorBody]`
 - **Error**: `SearchStoriesErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3SearchStories400ErrorSearchStories` [400] · `RawError` [404, 422, anything unmapped]
+- **Error arms**: `MaxSearchResultsExceededError` [400] · `RawError` [404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `DetailVariantZatlyhOrStr` | `shortcut_software/models/enums/detail_variant_zatlyh.py` |
-| `EntityTypeOrStr` | `shortcut_software/models/enums/entity_type.py` |
-| `ApiV3SearchStoriesResponse` | `shortcut_software/models/api_v3_search_stories_response.py` |
-| `SearchStoriesErrorBody` | `shortcut_software/errors/search_stories_error.py` |
-| `ApiV3SearchStories400ErrorSearchStories` | `shortcut_software/models/api_v3_search_stories400_error_search_stories.py` |
+| `DetailOrStr` | `shortcut/models/enums/detail.py` |
+| `EntityTypeOrStr` | `shortcut/models/enums/entity_type.py` |
+| `StorySearchResults` | `shortcut/models/story_search_results.py` |
+| `SearchStoriesErrorBody` | `shortcut/errors/search_stories_error.py` |
+| `MaxSearchResultsExceededError` | `shortcut/models/max_search_results_exceeded_error.py` |
 

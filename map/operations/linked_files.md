@@ -2,7 +2,7 @@
 
 # LinkedFiles — operations
 
-Accessor: `client.linked_files` · Source: `shortcut_software/apis/linked_files.py` · 5 operations
+Accessor: `client.linked_files` · Source: `shortcut/apis/linked_files.py` · 5 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -13,17 +13,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_linked_file(body: CreateLinkedFile | CreateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3LinkedFilesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LinkedFilesResponse, CreateLinkedFileErrorBody]`
+- **Returns (parsed)**: `LinkedFile`
+- **Returns (raw)**: `ApiResult[LinkedFile, CreateLinkedFileErrorBody]`
 - **Error**: `CreateLinkedFileErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CreateLinkedFile` | `shortcut_software/models/create_linked_file.py` |
-| `CreateLinkedFileDict` | `shortcut_software/models/create_linked_file.py` |
-| `ApiV3LinkedFilesResponse` | `shortcut_software/models/api_v3_linked_files_response.py` |
-| `CreateLinkedFileErrorBody` | `shortcut_software/errors/create_linked_file_error.py` |
+| `CreateLinkedFile` | `shortcut/models/create_linked_file.py` |
+| `CreateLinkedFileDict` | `shortcut/models/create_linked_file.py` |
+| `LinkedFile` | `shortcut/models/linked_file.py` |
+| `CreateLinkedFileErrorBody` | `shortcut/errors/create_linked_file_error.py` |
 
 ### client.linked_files.delete_linked_file
 
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteLinkedFileErrorBody` | `shortcut_software/errors/delete_linked_file_error.py` |
+| `DeleteLinkedFileErrorBody` | `shortcut/errors/delete_linked_file_error.py` |
 
 ### client.linked_files.get_linked_file
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_linked_file(linked_file_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `linked_file_public_id`
 - **Params**: `linked_file_public_id` — path `linked-file-public-id`
-- **Returns (parsed)**: `ApiV3LinkedFilesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LinkedFilesResponse, GetLinkedFileErrorBody]`
+- **Returns (parsed)**: `LinkedFile`
+- **Returns (raw)**: `ApiResult[LinkedFile, GetLinkedFileErrorBody]`
 - **Error**: `GetLinkedFileErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3LinkedFilesResponse` | `shortcut_software/models/api_v3_linked_files_response.py` |
-| `GetLinkedFileErrorBody` | `shortcut_software/errors/get_linked_file_error.py` |
+| `LinkedFile` | `shortcut/models/linked_file.py` |
+| `GetLinkedFileErrorBody` | `shortcut/errors/get_linked_file_error.py` |
 
 ### client.linked_files.list_linked_files
 
@@ -70,8 +70,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `LinkedFile` | `shortcut_software/models/linked_file.py` |
-| `ListLinkedFilesErrorBody` | `shortcut_software/errors/list_linked_files_error.py` |
+| `LinkedFile` | `shortcut/models/linked_file.py` |
+| `ListLinkedFilesErrorBody` | `shortcut/errors/list_linked_files_error.py` |
 
 ### client.linked_files.update_linked_file
 
@@ -80,15 +80,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_linked_file(linked_file_public_id: int, body: UpdateLinkedFile | UpdateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `linked_file_public_id`, `body`
 - **Params**: `linked_file_public_id` — path `linked-file-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3LinkedFilesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3LinkedFilesResponse, UpdateLinkedFileErrorBody]`
+- **Returns (parsed)**: `LinkedFile`
+- **Returns (raw)**: `ApiResult[LinkedFile, UpdateLinkedFileErrorBody]`
 - **Error**: `UpdateLinkedFileErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateLinkedFile` | `shortcut_software/models/update_linked_file.py` |
-| `UpdateLinkedFileDict` | `shortcut_software/models/update_linked_file.py` |
-| `ApiV3LinkedFilesResponse` | `shortcut_software/models/api_v3_linked_files_response.py` |
-| `UpdateLinkedFileErrorBody` | `shortcut_software/errors/update_linked_file_error.py` |
+| `UpdateLinkedFile` | `shortcut/models/update_linked_file.py` |
+| `UpdateLinkedFileDict` | `shortcut/models/update_linked_file.py` |
+| `LinkedFile` | `shortcut/models/linked_file.py` |
+| `UpdateLinkedFileErrorBody` | `shortcut/errors/update_linked_file_error.py` |
 

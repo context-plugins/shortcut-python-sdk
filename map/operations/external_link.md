@@ -2,7 +2,7 @@
 
 # ExternalLink — operations
 
-Accessor: `client.external_link` · Source: `shortcut_software/apis/external_link.py` · 1 operation
+Accessor: `client.external_link` · Source: `shortcut/apis/external_link.py` · 1 operation
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,6 +20,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StorySlim` | `shortcut_software/models/story_slim.py` |
-| `GetExternalLinkStoriesErrorBody` | `shortcut_software/errors/get_external_link_stories_error.py` |
+| `StorySlim` | `shortcut/models/story_slim.py` |
+| `GetExternalLinkStoriesErrorBody` | `shortcut/errors/get_external_link_stories_error.py` |
 

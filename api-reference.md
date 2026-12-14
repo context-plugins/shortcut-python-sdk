@@ -2,14 +2,14 @@
 
 **Parsed** endpoints return the typed payload and raise `ApiError` on a documented non-2xx. For the raw endpoints, see [Raw API Reference](raw-api-reference.md).
 
-> Source: [ShortcutSoftwareClient](shortcut_software/client.py)
+> Source: [ShortcutClient](shortcut/client.py)
 
 ## Categories
 
-> Source: [Categories](shortcut_software/apis/categories.py)
+> Source: [Categories](shortcut/apis/categories.py)
 
 <details>
-<summary><code>def create_category(body: CreateCategory | CreateCategoryDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3CategoriesResponse</code></summary>
+<summary><code>def create_category(body: CreateCategory | CreateCategoryDict, *, request_options: RequestOptionsOrDict | None = None) -> Category</code></summary>
 
 <dl>
 <dd>
@@ -34,7 +34,7 @@ Create Category allows you to create a new Category in Shortcut.
 ```python
 try:
     response = client.categories.create_category(CreateCategory(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateCategoryErrorBody
 ```
@@ -44,7 +44,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.categories.create_category(CreateCategory(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateCategoryErrorBody
 ```
@@ -59,8 +59,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateCategory](shortcut_software/models/create_category.py) \| [CreateCategoryDict](shortcut_software/models/create_category.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateCategory](shortcut/models/create_category.py) \| [CreateCategoryDict](shortcut/models/create_category.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -70,16 +70,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3CategoriesResponse](shortcut_software/models/api_v3_categories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Category](shortcut/models/category.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateCategoryErrorBody](shortcut_software/errors/create_category_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateCategoryErrorBody](shortcut/errors/create_category_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -139,7 +139,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category_public_id</code> | <code>int</code> | The unique ID of the Category. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -151,14 +151,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteCategoryErrorBody](shortcut_software/errors/delete_category_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteCategoryErrorBody](shortcut/errors/delete_category_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -169,7 +169,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_category(category_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3CategoriesResponse</code></summary>
+<summary><code>def get_category(category_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Category</code></summary>
 
 <dl>
 <dd>
@@ -194,7 +194,7 @@ Get Category returns information about the selected Category.
 ```python
 try:
     response = client.categories.get_category(1)
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCategoryErrorBody
 ```
@@ -204,7 +204,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.categories.get_category(1)
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCategoryErrorBody
 ```
@@ -220,7 +220,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category_public_id</code> | <code>int</code> | The unique ID of the Category. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -230,16 +230,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3CategoriesResponse](shortcut_software/models/api_v3_categories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Category](shortcut/models/category.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetCategoryErrorBody](shortcut_software/errors/get_category_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetCategoryErrorBody](shortcut/errors/get_category_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -300,7 +300,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -310,16 +310,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Category](shortcut_software/models/category.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Category](shortcut/models/category.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListCategoriesErrorBody](shortcut_software/errors/list_categories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListCategoriesErrorBody](shortcut/errors/list_categories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -381,7 +381,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category_public_id</code> | <code>int</code> | The unique ID of the Category. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -391,16 +391,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Milestone](shortcut_software/models/milestone.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Milestone](shortcut/models/milestone.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListCategoryMilestonesErrorBody](shortcut_software/errors/list_category_milestones_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListCategoryMilestonesErrorBody](shortcut/errors/list_category_milestones_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -462,7 +462,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category_public_id</code> | <code>int</code> | The unique ID of the Category. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -472,16 +472,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Milestone](shortcut_software/models/milestone.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Milestone](shortcut/models/milestone.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListCategoryObjectivesErrorBody](shortcut_software/errors/list_category_objectives_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListCategoryObjectivesErrorBody](shortcut/errors/list_category_objectives_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -492,7 +492,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_category(category_public_id: int, body: UpdateCategory | UpdateCategoryDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3CategoriesResponse</code></summary>
+<summary><code>def update_category(category_public_id: int, body: UpdateCategory | UpdateCategoryDict, *, request_options: RequestOptionsOrDict | None = None) -> Category</code></summary>
 
 <dl>
 <dd>
@@ -517,7 +517,7 @@ Update Category allows you to replace a Category name with another name. If you 
 ```python
 try:
     response = client.categories.update_category(1, UpdateCategory())
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateCategoryErrorBody
 ```
@@ -527,7 +527,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.categories.update_category(1, UpdateCategory())
-    # TODO: Handle 'response' of type ApiV3CategoriesResponse
+    # TODO: Handle 'response' of type Category
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateCategoryErrorBody
 ```
@@ -543,8 +543,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category_public_id</code> | <code>int</code> | The unique ID of the Category you wish to update. |
-| <code>body</code> | <code>[UpdateCategory](shortcut_software/models/update_category.py) \| [UpdateCategoryDict](shortcut_software/models/update_category.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateCategory](shortcut/models/update_category.py) \| [UpdateCategoryDict](shortcut/models/update_category.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -554,16 +554,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3CategoriesResponse](shortcut_software/models/api_v3_categories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Category](shortcut/models/category.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateCategoryErrorBody](shortcut_software/errors/update_category_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateCategoryErrorBody](shortcut/errors/update_category_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -575,7 +575,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## CustomFields
 
-> Source: [CustomFields](shortcut_software/apis/custom_fields.py)
+> Source: [CustomFields](shortcut/apis/custom_fields.py)
 
 <details>
 <summary><code>def delete_custom_field(custom_field_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
@@ -627,7 +627,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>custom_field_public_id</code> | <code>UUID</code> | The unique ID of the CustomField. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -639,14 +639,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteCustomFieldErrorBody](shortcut_software/errors/delete_custom_field_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteCustomFieldErrorBody](shortcut/errors/delete_custom_field_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -708,7 +708,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>custom_field_public_id</code> | <code>UUID</code> | The unique ID of the CustomField. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -718,16 +718,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CustomField](shortcut_software/models/custom_field.py)</code> -- Resource
+**OnSuccess**: <code>[CustomField](shortcut/models/custom_field.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetCustomFieldErrorBody](shortcut_software/errors/get_custom_field_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetCustomFieldErrorBody](shortcut/errors/get_custom_field_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -788,7 +788,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -798,16 +798,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[CustomField](shortcut_software/models/custom_field.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[CustomField](shortcut/models/custom_field.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListCustomFieldsErrorBody](shortcut_software/errors/list_custom_fields_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListCustomFieldsErrorBody](shortcut/errors/list_custom_fields_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -873,8 +873,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>custom_field_public_id</code> | <code>UUID</code> | The unique ID of the CustomField. |
-| <code>body</code> | <code>[UpdateCustomField](shortcut_software/models/update_custom_field.py) \| [UpdateCustomFieldDict](shortcut_software/models/update_custom_field.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateCustomField](shortcut/models/update_custom_field.py) \| [UpdateCustomFieldDict](shortcut/models/update_custom_field.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -884,17 +884,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CustomField](shortcut_software/models/custom_field.py)</code> -- Resource
+**OnSuccess**: <code>[CustomField](shortcut/models/custom_field.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateCustomFieldErrorBody](shortcut_software/errors/update_custom_field_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateCustomFieldErrorBody](shortcut/errors/update_custom_field_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 409 | <code>[ApiV3CustomFields409ErrorUpdateCustomField](shortcut_software/models/api_v3_custom_fields409_error_update_custom_field.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 409 | <code>[DataConflictError](shortcut/models/data_conflict_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -906,7 +906,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Documents
 
-> Source: [Documents](shortcut_software/apis/documents.py)
+> Source: [Documents](shortcut/apis/documents.py)
 
 <details>
 <summary><code>def create_doc(body: CreateDoc | CreateDocDict, *, request_options: RequestOptionsOrDict | None = None) -> DocSlim</code></summary>
@@ -961,8 +961,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateDoc](shortcut_software/models/create_doc.py) \| [CreateDocDict](shortcut_software/models/create_doc.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateDoc](shortcut/models/create_doc.py) \| [CreateDocDict](shortcut/models/create_doc.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -972,17 +972,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[DocSlim](shortcut_software/models/doc_slim.py)</code> -- Resource
+**OnSuccess**: <code>[DocSlim](shortcut/models/doc_slim.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateDocErrorBody](shortcut_software/errors/create_doc_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateDocErrorBody](shortcut/errors/create_doc_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -993,7 +993,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_doc(doc_public_id: UUID, content_type: ContentTypeOrStr, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
+<summary><code>def delete_doc(doc_public_id: UUID, body: GetDoc | GetDocDict, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
 
 <dl>
 <dd>
@@ -1017,7 +1017,7 @@ Permanently deletes a Doc and its associated data. Requires admin access to the 
 
 ```python
 try:
-    client.documents.delete_doc(UUID("00000000-0000-0000-0000-000000000000"), ContentType.APPLICATION_JSON)
+    client.documents.delete_doc(UUID("00000000-0000-0000-0000-000000000000"), GetDoc())
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteDocErrorBody
 ```
@@ -1026,7 +1026,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.documents.delete_doc(UUID("00000000-0000-0000-0000-000000000000"), ContentType.APPLICATION_JSON)
+    await async_client.documents.delete_doc(UUID("00000000-0000-0000-0000-000000000000"), GetDoc())
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteDocErrorBody
 ```
@@ -1042,8 +1042,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The Doc's public ID |
-| <code>content_type</code> | <code>[ContentTypeOrStr](shortcut_software/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[GetDoc](shortcut/models/get_doc.py) \| [GetDocDict](shortcut/models/get_doc.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1055,15 +1055,15 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteDocErrorBody](shortcut_software/errors/delete_doc_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteDocErrorBody](shortcut/errors/delete_doc_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1074,7 +1074,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_doc(doc_public_id: UUID, *, content_format: ContentFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> Doc</code></summary>
+<summary><code>def get_doc(doc_public_id: UUID, *, content_format: ContentFormatGetDocOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> Doc</code></summary>
 
 <dl>
 <dd>
@@ -1125,8 +1125,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The Doc's public ID |
-| <code>content_format</code> | <code>[ContentFormatOrStr](shortcut_software/models/enums/content_format.py) \| None</code> | Format of the content to return. Defaults to 'markdown'. If 'html', includes HTML content in response.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>content_format</code> | <code>[ContentFormatGetDocOrStr](shortcut/models/enums/content_format_get_doc.py) \| None</code> | Format of the content to return. Defaults to 'markdown'. If 'html', includes HTML content in response.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1136,17 +1136,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Doc](shortcut_software/models/doc.py)</code> -- Resource
+**OnSuccess**: <code>[Doc](shortcut/models/doc.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetDocErrorBody](shortcut_software/errors/get_doc_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetDocErrorBody](shortcut/errors/get_doc_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1207,7 +1207,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The public ID of the Document. |
 | <code>epic_public_id</code> | <code>int</code> | The public ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1219,16 +1219,16 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[LinkDocumentToEpicErrorBody](shortcut_software/errors/link_document_to_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[LinkDocumentToEpicErrorBody](shortcut/errors/link_document_to_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| 422 | <code>[UnprocessableError](shortcut_software/models/unprocessable_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| 422 | <code>[UnprocessableError](shortcut/models/unprocessable_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1289,7 +1289,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1299,17 +1299,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[DocSlim](shortcut_software/models/doc_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[DocSlim](shortcut/models/doc_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListDocsErrorBody](shortcut_software/errors/list_docs_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListDocsErrorBody](shortcut/errors/list_docs_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1371,7 +1371,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The public ID of the Document. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1381,17 +1381,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EpicSlim](shortcut_software/models/epic_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EpicSlim](shortcut/models/epic_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListDocumentEpicsErrorBody](shortcut_software/errors/list_document_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListDocumentEpicsErrorBody](shortcut/errors/list_document_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1452,7 +1452,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The public ID of the Document. |
 | <code>epic_public_id</code> | <code>int</code> | The public ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1464,15 +1464,15 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UnlinkDocumentFromEpicErrorBody](shortcut_software/errors/unlink_document_from_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UnlinkDocumentFromEpicErrorBody](shortcut/errors/unlink_document_from_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1534,8 +1534,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>doc_public_id</code> | <code>UUID</code> | The Doc's public ID |
-| <code>body</code> | <code>[UpdateDoc](shortcut_software/models/update_doc.py) \| [UpdateDocDict](shortcut_software/models/update_doc.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateDoc](shortcut/models/update_doc.py) \| [UpdateDocDict](shortcut/models/update_doc.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1545,17 +1545,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Doc](shortcut_software/models/doc.py)</code> -- Resource
+**OnSuccess**: <code>[Doc](shortcut/models/doc.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateDocErrorBody](shortcut_software/errors/update_doc_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateDocErrorBody](shortcut/errors/update_doc_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1567,10 +1567,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## EntityTemplates
 
-> Source: [EntityTemplates](shortcut_software/apis/entity_templates.py)
+> Source: [EntityTemplates](shortcut/apis/entity_templates.py)
 
 <details>
-<summary><code>def create_entity_template(body: ApiV3EntityTemplatesRequest | ApiV3EntityTemplatesRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EntityTemplatesResponse</code></summary>
+<summary><code>def create_entity_template(body: CreateEntityTemplate | CreateEntityTemplateDict, *, request_options: RequestOptionsOrDict | None = None) -> EntityTemplate</code></summary>
 
 <dl>
 <dd>
@@ -1595,11 +1595,9 @@ Create a new entity template for the Workspace.
 ```python
 try:
     response = client.entity_templates.create_entity_template(
-        ApiV3EntityTemplatesRequest(
-            name="some example string", story_contents=StoryContentsWithFileIdsWithNonNullableProjectId()
-        ),
+        CreateEntityTemplate(name="some example string", story_contents=CreateStoryContents())
     )
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEntityTemplateErrorBody
 ```
@@ -1609,11 +1607,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.entity_templates.create_entity_template(
-        ApiV3EntityTemplatesRequest(
-            name="some example string", story_contents=StoryContentsWithFileIdsWithNonNullableProjectId()
-        ),
+        CreateEntityTemplate(name="some example string", story_contents=CreateStoryContents())
     )
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEntityTemplateErrorBody
 ```
@@ -1628,8 +1624,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV3EntityTemplatesRequest](shortcut_software/models/api_v3_entity_templates_request.py) \| [ApiV3EntityTemplatesRequestDict](shortcut_software/models/api_v3_entity_templates_request.py)</code> | Request parameters for creating an entirely new entity template. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateEntityTemplate](shortcut/models/create_entity_template.py) \| [CreateEntityTemplateDict](shortcut/models/create_entity_template.py)</code> | Request parameters for creating an entirely new entity template. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1639,16 +1635,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EntityTemplatesResponse](shortcut_software/models/api_v3_entity_templates_response.py)</code> -- Resource
+**OnSuccess**: <code>[EntityTemplate](shortcut/models/entity_template.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateEntityTemplateErrorBody](shortcut_software/errors/create_entity_template_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateEntityTemplateErrorBody](shortcut/errors/create_entity_template_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1708,7 +1704,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>entity_template_public_id</code> | <code>UUID</code> | The unique ID of the entity template. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1720,14 +1716,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteEntityTemplateErrorBody](shortcut_software/errors/delete_entity_template_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteEntityTemplateErrorBody](shortcut/errors/delete_entity_template_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1786,7 +1782,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1798,14 +1794,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DisableStoryTemplatesErrorBody](shortcut_software/errors/disable_story_templates_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DisableStoryTemplatesErrorBody](shortcut/errors/disable_story_templates_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1864,7 +1860,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1876,14 +1872,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[EnableStoryTemplatesErrorBody](shortcut_software/errors/enable_story_templates_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[EnableStoryTemplatesErrorBody](shortcut/errors/enable_story_templates_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1894,7 +1890,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_entity_template(entity_template_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EntityTemplatesResponse</code></summary>
+<summary><code>def get_entity_template(entity_template_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> EntityTemplate</code></summary>
 
 <dl>
 <dd>
@@ -1919,7 +1915,7 @@ Get Entity Template returns information about a given entity template.
 ```python
 try:
     response = client.entity_templates.get_entity_template(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEntityTemplateErrorBody
 ```
@@ -1929,7 +1925,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.entity_templates.get_entity_template(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEntityTemplateErrorBody
 ```
@@ -1945,7 +1941,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>entity_template_public_id</code> | <code>UUID</code> | The unique ID of the entity template. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1955,16 +1951,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EntityTemplatesResponse](shortcut_software/models/api_v3_entity_templates_response.py)</code> -- Resource
+**OnSuccess**: <code>[EntityTemplate](shortcut/models/entity_template.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetEntityTemplateErrorBody](shortcut_software/errors/get_entity_template_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetEntityTemplateErrorBody](shortcut/errors/get_entity_template_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2025,7 +2021,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2035,16 +2031,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EntityTemplate](shortcut_software/models/entity_template.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EntityTemplate](shortcut/models/entity_template.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEntityTemplatesErrorBody](shortcut_software/errors/list_entity_templates_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEntityTemplatesErrorBody](shortcut/errors/list_entity_templates_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2055,7 +2051,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_entity_template(entity_template_public_id: UUID, body: ApiV3EntityTemplatesRequestUpdateEntityTemplate | ApiV3EntityTemplatesRequestUpdateEntityTemplateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EntityTemplatesResponse</code></summary>
+<summary><code>def update_entity_template(entity_template_public_id: UUID, body: UpdateEntityTemplate | UpdateEntityTemplateDict, *, request_options: RequestOptionsOrDict | None = None) -> EntityTemplate</code></summary>
 
 <dl>
 <dd>
@@ -2080,9 +2076,9 @@ Update an entity template's name or its contents.
 ```python
 try:
     response = client.entity_templates.update_entity_template(
-        UUID("00000000-0000-0000-0000-000000000000"), ApiV3EntityTemplatesRequestUpdateEntityTemplate()
+        UUID("00000000-0000-0000-0000-000000000000"), UpdateEntityTemplate()
     )
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEntityTemplateErrorBody
 ```
@@ -2092,9 +2088,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.entity_templates.update_entity_template(
-        UUID("00000000-0000-0000-0000-000000000000"), ApiV3EntityTemplatesRequestUpdateEntityTemplate()
+        UUID("00000000-0000-0000-0000-000000000000"), UpdateEntityTemplate()
     )
-    # TODO: Handle 'response' of type ApiV3EntityTemplatesResponse
+    # TODO: Handle 'response' of type EntityTemplate
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEntityTemplateErrorBody
 ```
@@ -2110,8 +2106,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>entity_template_public_id</code> | <code>UUID</code> | The unique ID of the template to be updated. |
-| <code>body</code> | <code>[ApiV3EntityTemplatesRequestUpdateEntityTemplate](shortcut_software/models/api_v3_entity_templates_request_update_entity_template.py) \| [ApiV3EntityTemplatesRequestUpdateEntityTemplateDict](shortcut_software/models/api_v3_entity_templates_request_update_entity_template.py)</code> | Request parameters for changing either a template's name or any of<br>  the attributes it is designed to pre-populate. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateEntityTemplate](shortcut/models/update_entity_template.py) \| [UpdateEntityTemplateDict](shortcut/models/update_entity_template.py)</code> | Request parameters for changing either a template's name or any of<br>  the attributes it is designed to pre-populate. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2121,16 +2117,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EntityTemplatesResponse](shortcut_software/models/api_v3_entity_templates_response.py)</code> -- Resource
+**OnSuccess**: <code>[EntityTemplate](shortcut/models/entity_template.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateEntityTemplateErrorBody](shortcut_software/errors/update_entity_template_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateEntityTemplateErrorBody](shortcut/errors/update_entity_template_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2142,10 +2138,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## EpicWorkflowApi
 
-> Source: [EpicWorkflowApi](shortcut_software/apis/epic_workflow_api.py)
+> Source: [EpicWorkflowApi](shortcut/apis/epic_workflow_api.py)
 
 <details>
-<summary><code>def get_epic_workflow(*, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicWorkflowResponse</code></summary>
+<summary><code>def get_epic_workflow(*, request_options: RequestOptionsOrDict | None = None) -> EpicWorkflow</code></summary>
 
 <dl>
 <dd>
@@ -2170,7 +2166,7 @@ Returns the Epic Workflow for the Workspace.
 ```python
 try:
     response = client.epic_workflow_api.get_epic_workflow()
-    # TODO: Handle 'response' of type ApiV3EpicWorkflowResponse
+    # TODO: Handle 'response' of type EpicWorkflow
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicWorkflowErrorBody
 ```
@@ -2180,7 +2176,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.epic_workflow_api.get_epic_workflow()
-    # TODO: Handle 'response' of type ApiV3EpicWorkflowResponse
+    # TODO: Handle 'response' of type EpicWorkflow
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicWorkflowErrorBody
 ```
@@ -2195,7 +2191,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2205,16 +2201,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicWorkflowResponse](shortcut_software/models/api_v3_epic_workflow_response.py)</code> -- Resource
+**OnSuccess**: <code>[EpicWorkflow](shortcut/models/epic_workflow.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetEpicWorkflowErrorBody](shortcut_software/errors/get_epic_workflow_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetEpicWorkflowErrorBody](shortcut/errors/get_epic_workflow_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2224,12 +2220,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 </details>
 
-## EpicsApi
+## Epics
 
-> Source: [EpicsApi](shortcut_software/apis/epics_api.py)
+> Source: [Epics](shortcut/apis/epics.py)
 
 <details>
-<summary><code>def create_epic(body: CreateEpic | CreateEpicDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsResponse</code></summary>
+<summary><code>def create_epic(body: CreateEpic | CreateEpicDict, *, request_options: RequestOptionsOrDict | None = None) -> Epic</code></summary>
 
 <dl>
 <dd>
@@ -2253,8 +2249,8 @@ Create Epic allows you to create a new Epic in Shortcut.
 
 ```python
 try:
-    response = client.epics_api.create_epic(CreateEpic(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = client.epics.create_epic(CreateEpic(name="some example string"))
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicErrorBody
 ```
@@ -2263,8 +2259,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.create_epic(CreateEpic(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = await async_client.epics.create_epic(CreateEpic(name="some example string"))
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicErrorBody
 ```
@@ -2279,8 +2275,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateEpic](shortcut_software/models/create_epic.py) \| [CreateEpicDict](shortcut_software/models/create_epic.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateEpic](shortcut/models/create_epic.py) \| [CreateEpicDict](shortcut/models/create_epic.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2290,16 +2286,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsResponse](shortcut_software/models/api_v3_epics_response.py)</code> -- Resource
+**OnSuccess**: <code>[Epic](shortcut/models/epic.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateEpicErrorBody](shortcut_software/errors/create_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateEpicErrorBody](shortcut/errors/create_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2310,7 +2306,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_epic_comment(epic_public_id: int, body: CreateEpicComment | CreateEpicCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsCommentsResponse</code></summary>
+<summary><code>def create_epic_comment(epic_public_id: int, body: CreateEpicComment | CreateEpicCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ThreadedComment</code></summary>
 
 <dl>
 <dd>
@@ -2334,8 +2330,8 @@ This endpoint allows you to create a threaded Comment on an Epic.
 
 ```python
 try:
-    response = client.epics_api.create_epic_comment(1, CreateEpicComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = client.epics.create_epic_comment(1, CreateEpicComment(text="some example string"))
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicCommentErrorBody
 ```
@@ -2344,8 +2340,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.create_epic_comment(1, CreateEpicComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = await async_client.epics.create_epic_comment(1, CreateEpicComment(text="some example string"))
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicCommentErrorBody
 ```
@@ -2361,8 +2357,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The ID of the associated Epic. |
-| <code>body</code> | <code>[CreateEpicComment](shortcut_software/models/create_epic_comment.py) \| [CreateEpicCommentDict](shortcut_software/models/create_epic_comment.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateEpicComment](shortcut/models/create_epic_comment.py) \| [CreateEpicCommentDict](shortcut/models/create_epic_comment.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2372,16 +2368,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsCommentsResponse](shortcut_software/models/api_v3_epics_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[ThreadedComment](shortcut/models/threaded_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateEpicCommentErrorBody](shortcut_software/errors/create_epic_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateEpicCommentErrorBody](shortcut/errors/create_epic_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2392,7 +2388,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_epic_comment_comment(epic_public_id: int, comment_public_id: int, body: CreateCommentComment | CreateCommentCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsCommentsResponse</code></summary>
+<summary><code>def create_epic_comment_comment(epic_public_id: int, comment_public_id: int, body: CreateCommentComment | CreateCommentCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ThreadedComment</code></summary>
 
 <dl>
 <dd>
@@ -2416,8 +2412,8 @@ This endpoint allows you to create a nested Comment reply to an existing Epic Co
 
 ```python
 try:
-    response = client.epics_api.create_epic_comment_comment(1, 1, CreateCommentComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = client.epics.create_epic_comment_comment(1, 1, CreateCommentComment(text="some example string"))
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicCommentCommentErrorBody
 ```
@@ -2426,10 +2422,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.create_epic_comment_comment(
+    response = await async_client.epics.create_epic_comment_comment(
         1, 1, CreateCommentComment(text="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicCommentCommentErrorBody
 ```
@@ -2446,8 +2442,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The ID of the associated Epic. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the parent Epic Comment. |
-| <code>body</code> | <code>[CreateCommentComment](shortcut_software/models/create_comment_comment.py) \| [CreateCommentCommentDict](shortcut_software/models/create_comment_comment.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateCommentComment](shortcut/models/create_comment_comment.py) \| [CreateCommentCommentDict](shortcut/models/create_comment_comment.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2457,16 +2453,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsCommentsResponse](shortcut_software/models/api_v3_epics_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[ThreadedComment](shortcut/models/threaded_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateEpicCommentCommentErrorBody](shortcut_software/errors/create_epic_comment_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateEpicCommentCommentErrorBody](shortcut/errors/create_epic_comment_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2477,7 +2473,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_epic_health(epic_public_id: int, body: CreateEpicHealth | CreateEpicHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsHealthResponse</code></summary>
+<summary><code>def create_epic_health(epic_public_id: int, body: CreateEpicHealth | CreateEpicHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> Health</code></summary>
 
 <dl>
 <dd>
@@ -2501,8 +2497,8 @@ Create a new health status for the specified Epic.
 
 ```python
 try:
-    response = client.epics_api.create_epic_health(1, CreateEpicHealth(status=Status1.AT_RISK))
-    # TODO: Handle 'response' of type ApiV3EpicsHealthResponse
+    response = client.epics.create_epic_health(1, CreateEpicHealth(status=StatusCreateEpicHealth.AT_RISK))
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicHealthErrorBody
 ```
@@ -2511,8 +2507,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.create_epic_health(1, CreateEpicHealth(status=Status1.AT_RISK))
-    # TODO: Handle 'response' of type ApiV3EpicsHealthResponse
+    response = await async_client.epics.create_epic_health(1, CreateEpicHealth(status=StatusCreateEpicHealth.AT_RISK))
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateEpicHealthErrorBody
 ```
@@ -2528,8 +2524,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>body</code> | <code>[CreateEpicHealth](shortcut_software/models/create_epic_health.py) \| [CreateEpicHealthDict](shortcut_software/models/create_epic_health.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateEpicHealth](shortcut/models/create_epic_health.py) \| [CreateEpicHealthDict](shortcut/models/create_epic_health.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2539,16 +2535,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsHealthResponse](shortcut_software/models/api_v3_epics_health_response.py)</code> -- Resource
+**OnSuccess**: <code>[Health](shortcut/models/health.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateEpicHealthErrorBody](shortcut_software/errors/create_epic_health_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateEpicHealthErrorBody](shortcut/errors/create_epic_health_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2583,7 +2579,7 @@ Delete Epic can be used to delete the Epic. The only required parameter is Epic 
 
 ```python
 try:
-    client.epics_api.delete_epic(1)
+    client.epics.delete_epic(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteEpicErrorBody
 ```
@@ -2592,7 +2588,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.epics_api.delete_epic(1)
+    await async_client.epics.delete_epic(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteEpicErrorBody
 ```
@@ -2608,7 +2604,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2620,14 +2616,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteEpicErrorBody](shortcut_software/errors/delete_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteEpicErrorBody](shortcut/errors/delete_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2662,7 +2658,7 @@ This endpoint allows you to delete a Comment from an Epic.
 
 ```python
 try:
-    client.epics_api.delete_epic_comment(1, 1)
+    client.epics.delete_epic_comment(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteEpicCommentErrorBody
 ```
@@ -2671,7 +2667,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.epics_api.delete_epic_comment(1, 1)
+    await async_client.epics.delete_epic_comment(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteEpicCommentErrorBody
 ```
@@ -2688,7 +2684,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The ID of the associated Epic. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2700,14 +2696,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteEpicCommentErrorBody](shortcut_software/errors/delete_epic_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteEpicCommentErrorBody](shortcut/errors/delete_epic_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2718,7 +2714,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_epic(epic_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsResponse</code></summary>
+<summary><code>def get_epic(epic_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Epic</code></summary>
 
 <dl>
 <dd>
@@ -2742,8 +2738,8 @@ Get Epic returns information about the selected Epic.
 
 ```python
 try:
-    response = client.epics_api.get_epic(1)
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = client.epics.get_epic(1)
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicErrorBody
 ```
@@ -2752,8 +2748,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.get_epic(1)
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = await async_client.epics.get_epic(1)
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicErrorBody
 ```
@@ -2769,7 +2765,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2779,16 +2775,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsResponse](shortcut_software/models/api_v3_epics_response.py)</code> -- Resource
+**OnSuccess**: <code>[Epic](shortcut/models/epic.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetEpicErrorBody](shortcut_software/errors/get_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetEpicErrorBody](shortcut/errors/get_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2799,7 +2795,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_epic_comment(epic_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsCommentsResponse</code></summary>
+<summary><code>def get_epic_comment(epic_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ThreadedComment</code></summary>
 
 <dl>
 <dd>
@@ -2823,8 +2819,8 @@ This endpoint returns information about the selected Epic Comment.
 
 ```python
 try:
-    response = client.epics_api.get_epic_comment(1, 1)
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = client.epics.get_epic_comment(1, 1)
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicCommentErrorBody
 ```
@@ -2833,8 +2829,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.get_epic_comment(1, 1)
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = await async_client.epics.get_epic_comment(1, 1)
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicCommentErrorBody
 ```
@@ -2851,7 +2847,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The ID of the associated Epic. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2861,16 +2857,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsCommentsResponse](shortcut_software/models/api_v3_epics_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[ThreadedComment](shortcut/models/threaded_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetEpicCommentErrorBody](shortcut_software/errors/get_epic_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetEpicCommentErrorBody](shortcut/errors/get_epic_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2881,7 +2877,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_epic_health(epic_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsHealthResponse</code></summary>
+<summary><code>def get_epic_health(epic_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Health</code></summary>
 
 <dl>
 <dd>
@@ -2905,8 +2901,8 @@ Get the current health for the specified Epic.
 
 ```python
 try:
-    response = client.epics_api.get_epic_health(1)
-    # TODO: Handle 'response' of type ApiV3EpicsHealthResponse
+    response = client.epics.get_epic_health(1)
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicHealthErrorBody
 ```
@@ -2915,8 +2911,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.get_epic_health(1)
-    # TODO: Handle 'response' of type ApiV3EpicsHealthResponse
+    response = await async_client.epics.get_epic_health(1)
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetEpicHealthErrorBody
 ```
@@ -2932,7 +2928,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2942,16 +2938,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsHealthResponse](shortcut_software/models/api_v3_epics_health_response.py)</code> -- Resource
+**OnSuccess**: <code>[Health](shortcut/models/health.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetEpicHealthErrorBody](shortcut_software/errors/get_epic_health_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetEpicHealthErrorBody](shortcut/errors/get_epic_health_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2986,7 +2982,7 @@ Get a list of all Comments on an Epic.
 
 ```python
 try:
-    response = client.epics_api.list_epic_comments(1)
+    response = client.epics.list_epic_comments(1)
     # TODO: Handle 'response' of type list[ThreadedComment]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicCommentsErrorBody
@@ -2996,7 +2992,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epic_comments(1)
+    response = await async_client.epics.list_epic_comments(1)
     # TODO: Handle 'response' of type list[ThreadedComment]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicCommentsErrorBody
@@ -3013,7 +3009,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3023,16 +3019,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[ThreadedComment](shortcut_software/models/threaded_comment.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[ThreadedComment](shortcut/models/threaded_comment.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicCommentsErrorBody](shortcut_software/errors/list_epic_comments_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicCommentsErrorBody](shortcut/errors/list_epic_comments_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3067,7 +3063,7 @@ Get a list of all Documents related to this Epic.
 
 ```python
 try:
-    response = client.epics_api.list_epic_documents(1)
+    response = client.epics.list_epic_documents(1)
     # TODO: Handle 'response' of type list[DocSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicDocumentsErrorBody
@@ -3077,7 +3073,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epic_documents(1)
+    response = await async_client.epics.list_epic_documents(1)
     # TODO: Handle 'response' of type list[DocSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicDocumentsErrorBody
@@ -3094,7 +3090,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3104,16 +3100,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[DocSlim](shortcut_software/models/doc_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[DocSlim](shortcut/models/doc_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicDocumentsErrorBody](shortcut_software/errors/list_epic_documents_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicDocumentsErrorBody](shortcut/errors/list_epic_documents_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3148,7 +3144,7 @@ List the history of health statuses for the specified Epic, most recent first.
 
 ```python
 try:
-    response = client.epics_api.list_epic_healths(1)
+    response = client.epics.list_epic_healths(1)
     # TODO: Handle 'response' of type list[Health]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicHealthsErrorBody
@@ -3158,7 +3154,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epic_healths(1)
+    response = await async_client.epics.list_epic_healths(1)
     # TODO: Handle 'response' of type list[Health]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicHealthsErrorBody
@@ -3175,7 +3171,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3185,16 +3181,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Health](shortcut_software/models/health.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Health](shortcut/models/health.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicHealthsErrorBody](shortcut_software/errors/list_epic_healths_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicHealthsErrorBody](shortcut/errors/list_epic_healths_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3229,7 +3225,7 @@ Get a list of all Stories in an Epic.
 
 ```python
 try:
-    response = client.epics_api.list_epic_stories(1)
+    response = client.epics.list_epic_stories(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicStoriesErrorBody
@@ -3239,7 +3235,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epic_stories(1)
+    response = await async_client.epics.list_epic_stories(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicStoriesErrorBody
@@ -3257,7 +3253,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Stories with their descriptions.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3267,16 +3263,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicStoriesErrorBody](shortcut_software/errors/list_epic_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicStoriesErrorBody](shortcut/errors/list_epic_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3311,7 +3307,7 @@ List Epics returns a list of all Epics and their attributes.
 
 ```python
 try:
-    response = client.epics_api.list_epics()
+    response = client.epics.list_epics()
     # TODO: Handle 'response' of type list[EpicSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicsErrorBody
@@ -3321,7 +3317,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epics()
+    response = await async_client.epics.list_epics()
     # TODO: Handle 'response' of type list[EpicSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicsErrorBody
@@ -3338,7 +3334,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Epics with their descriptions.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3348,16 +3344,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EpicSlim](shortcut_software/models/epic_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EpicSlim](shortcut/models/epic_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicsErrorBody](shortcut_software/errors/list_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicsErrorBody](shortcut/errors/list_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3368,7 +3364,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_epics_paginated(*, includes_description: bool | None = None, page: int | None = None, page_size: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsPaginatedResponse</code></summary>
+<summary><code>def list_epics_paginated(*, includes_description: bool | None = None, page: int | None = None, page_size: int | None = None, request_options: RequestOptionsOrDict | None = None) -> EpicPaginatedResults</code></summary>
 
 <dl>
 <dd>
@@ -3392,8 +3388,8 @@ List Epics with pagination returns a paginated list of Epics and their attribute
 
 ```python
 try:
-    response = client.epics_api.list_epics_paginated()
-    # TODO: Handle 'response' of type ApiV3EpicsPaginatedResponse
+    response = client.epics.list_epics_paginated()
+    # TODO: Handle 'response' of type EpicPaginatedResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicsPaginatedErrorBody
 ```
@@ -3402,8 +3398,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.list_epics_paginated()
-    # TODO: Handle 'response' of type ApiV3EpicsPaginatedResponse
+    response = await async_client.epics.list_epics_paginated()
+    # TODO: Handle 'response' of type EpicPaginatedResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListEpicsPaginatedErrorBody
 ```
@@ -3421,7 +3417,7 @@ except ApiError as e:
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Epics with their descriptions.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | The page number to return, starting with 1. Defaults to 1.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | The number of Epics to return per page. Minimum 1, maximum 250, default 10.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3431,16 +3427,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsPaginatedResponse](shortcut_software/models/api_v3_epics_paginated_response.py)</code> -- Resource
+**OnSuccess**: <code>[EpicPaginatedResults](shortcut/models/epic_paginated_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListEpicsPaginatedErrorBody](shortcut_software/errors/list_epics_paginated_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListEpicsPaginatedErrorBody](shortcut/errors/list_epics_paginated_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3451,7 +3447,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_epic(epic_public_id: int, body: UpdateEpic | UpdateEpicDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsResponse</code></summary>
+<summary><code>def update_epic(epic_public_id: int, body: UpdateEpic | UpdateEpicDict, *, request_options: RequestOptionsOrDict | None = None) -> Epic</code></summary>
 
 <dl>
 <dd>
@@ -3475,8 +3471,8 @@ Update Epic can be used to update numerous fields in the Epic. The only required
 
 ```python
 try:
-    response = client.epics_api.update_epic(1, UpdateEpic())
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = client.epics.update_epic(1, UpdateEpic())
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEpicErrorBody
 ```
@@ -3485,8 +3481,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.update_epic(1, UpdateEpic())
-    # TODO: Handle 'response' of type ApiV3EpicsResponse
+    response = await async_client.epics.update_epic(1, UpdateEpic())
+    # TODO: Handle 'response' of type Epic
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEpicErrorBody
 ```
@@ -3502,8 +3498,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The unique ID of the Epic. |
-| <code>body</code> | <code>[UpdateEpic](shortcut_software/models/update_epic.py) \| [UpdateEpicDict](shortcut_software/models/update_epic.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateEpic](shortcut/models/update_epic.py) \| [UpdateEpicDict](shortcut/models/update_epic.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3513,16 +3509,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsResponse](shortcut_software/models/api_v3_epics_response.py)</code> -- Resource
+**OnSuccess**: <code>[Epic](shortcut/models/epic.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateEpicErrorBody](shortcut_software/errors/update_epic_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateEpicErrorBody](shortcut/errors/update_epic_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3533,7 +3529,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_epic_comment(epic_public_id: int, comment_public_id: int, body: UpdateComment | UpdateCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3EpicsCommentsResponse</code></summary>
+<summary><code>def update_epic_comment(epic_public_id: int, comment_public_id: int, body: UpdateComment | UpdateCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ThreadedComment</code></summary>
 
 <dl>
 <dd>
@@ -3557,8 +3553,8 @@ This endpoint allows you to update a threaded Comment on an Epic.
 
 ```python
 try:
-    response = client.epics_api.update_epic_comment(1, 1, UpdateComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = client.epics.update_epic_comment(1, 1, UpdateComment(text="some example string"))
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEpicCommentErrorBody
 ```
@@ -3567,8 +3563,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.epics_api.update_epic_comment(1, 1, UpdateComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3EpicsCommentsResponse
+    response = await async_client.epics.update_epic_comment(1, 1, UpdateComment(text="some example string"))
+    # TODO: Handle 'response' of type ThreadedComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateEpicCommentErrorBody
 ```
@@ -3585,8 +3581,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>epic_public_id</code> | <code>int</code> | The ID of the associated Epic. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>body</code> | <code>[UpdateComment](shortcut_software/models/update_comment.py) \| [UpdateCommentDict](shortcut_software/models/update_comment.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateComment](shortcut/models/update_comment.py) \| [UpdateCommentDict](shortcut/models/update_comment.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3596,16 +3592,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3EpicsCommentsResponse](shortcut_software/models/api_v3_epics_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[ThreadedComment](shortcut/models/threaded_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateEpicCommentErrorBody](shortcut_software/errors/update_epic_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateEpicCommentErrorBody](shortcut/errors/update_epic_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3617,7 +3613,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## ExternalLink
 
-> Source: [ExternalLink](shortcut_software/apis/external_link.py)
+> Source: [ExternalLink](shortcut/apis/external_link.py)
 
 <details>
 <summary><code>def get_external_link_stories(external_link: str, *, request_options: RequestOptionsOrDict | None = None) -> list[StorySlim]</code></summary>
@@ -3671,7 +3667,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>external_link</code> | <code>str</code> | The external link associated with one or more stories. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3681,16 +3677,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetExternalLinkStoriesErrorBody](shortcut_software/errors/get_external_link_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetExternalLinkStoriesErrorBody](shortcut/errors/get_external_link_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3702,7 +3698,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Files
 
-> Source: [Files](shortcut_software/apis/files.py)
+> Source: [Files](shortcut/apis/files.py)
 
 <details>
 <summary><code>def delete_file(file_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
@@ -3754,7 +3750,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>file_public_id</code> | <code>int</code> | The File’s unique ID. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3766,14 +3762,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteFileErrorBody](shortcut_software/errors/delete_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteFileErrorBody](shortcut/errors/delete_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3784,7 +3780,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_file(file_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3FilesResponse</code></summary>
+<summary><code>def get_file(file_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> UploadedFile</code></summary>
 
 <dl>
 <dd>
@@ -3809,7 +3805,7 @@ Get File returns information about the selected UploadedFile.
 ```python
 try:
     response = client.files.get_file(1)
-    # TODO: Handle 'response' of type ApiV3FilesResponse
+    # TODO: Handle 'response' of type UploadedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetFileErrorBody
 ```
@@ -3819,7 +3815,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.files.get_file(1)
-    # TODO: Handle 'response' of type ApiV3FilesResponse
+    # TODO: Handle 'response' of type UploadedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetFileErrorBody
 ```
@@ -3835,7 +3831,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>file_public_id</code> | <code>int</code> | The File’s unique ID. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3845,16 +3841,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3FilesResponse](shortcut_software/models/api_v3_files_response.py)</code> -- Resource
+**OnSuccess**: <code>[UploadedFile](shortcut/models/uploaded_file.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetFileErrorBody](shortcut_software/errors/get_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetFileErrorBody](shortcut/errors/get_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3915,7 +3911,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3925,16 +3921,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[UploadedFile](shortcut_software/models/uploaded_file.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[UploadedFile](shortcut/models/uploaded_file.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListFilesErrorBody](shortcut_software/errors/list_files_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListFilesErrorBody](shortcut/errors/list_files_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3945,7 +3941,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_file(file_public_id: int, body: UpdateFile | UpdateFileDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3FilesResponse</code></summary>
+<summary><code>def update_file(file_public_id: int, body: UpdateFile | UpdateFileDict, *, request_options: RequestOptionsOrDict | None = None) -> UploadedFile</code></summary>
 
 <dl>
 <dd>
@@ -3970,7 +3966,7 @@ Update File updates the properties of an UploadedFile (but not its content).
 ```python
 try:
     response = client.files.update_file(1, UpdateFile())
-    # TODO: Handle 'response' of type ApiV3FilesResponse
+    # TODO: Handle 'response' of type UploadedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateFileErrorBody
 ```
@@ -3980,7 +3976,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.files.update_file(1, UpdateFile())
-    # TODO: Handle 'response' of type ApiV3FilesResponse
+    # TODO: Handle 'response' of type UploadedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateFileErrorBody
 ```
@@ -3996,8 +3992,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>file_public_id</code> | <code>int</code> | The unique ID assigned to the file in Shortcut. |
-| <code>body</code> | <code>[UpdateFile](shortcut_software/models/update_file.py) \| [UpdateFileDict](shortcut_software/models/update_file.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateFile](shortcut/models/update_file.py) \| [UpdateFileDict](shortcut/models/update_file.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4007,16 +4003,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3FilesResponse](shortcut_software/models/api_v3_files_response.py)</code> -- Resource
+**OnSuccess**: <code>[UploadedFile](shortcut/models/uploaded_file.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateFileErrorBody](shortcut_software/errors/update_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateFileErrorBody](shortcut/errors/update_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4085,7 +4081,7 @@ except ApiError as e:
 | <code>file1</code> | <code>FileInput \| None</code> | Optional additional files.<br>**Default**: <code>None</code> |
 | <code>file2</code> | <code>FileInput \| None</code> | Optional additional files.<br>**Default**: <code>None</code> |
 | <code>file3</code> | <code>FileInput \| None</code> | Optional additional files.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4095,16 +4091,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[UploadedFile](shortcut_software/models/uploaded_file.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[UploadedFile](shortcut/models/uploaded_file.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UploadFilesErrorBody](shortcut_software/errors/upload_files_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UploadFilesErrorBody](shortcut/errors/upload_files_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4116,10 +4112,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Groups
 
-> Source: [Groups](shortcut_software/apis/groups.py)
+> Source: [Groups](shortcut/apis/groups.py)
 
 <details>
-<summary><code>def create_group(body: CreateGroup | CreateGroupDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3GroupsResponse</code></summary>
+<summary><code>def create_group(body: CreateGroup | CreateGroupDict, *, request_options: RequestOptionsOrDict | None = None) -> Group</code></summary>
 
 <dl>
 <dd>
@@ -4144,7 +4140,7 @@ Send a `POST` request.
 ```python
 try:
     response = client.groups.create_group(CreateGroup(mention_name="some example string", name="some example string"))
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateGroupErrorBody
 ```
@@ -4156,7 +4152,7 @@ try:
     response = await async_client.groups.create_group(
         CreateGroup(mention_name="some example string", name="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateGroupErrorBody
 ```
@@ -4171,8 +4167,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateGroup](shortcut_software/models/create_group.py) \| [CreateGroupDict](shortcut_software/models/create_group.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateGroup](shortcut/models/create_group.py) \| [CreateGroupDict](shortcut/models/create_group.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4182,17 +4178,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3GroupsResponse](shortcut_software/models/api_v3_groups_response.py)</code> -- Resource
+**OnSuccess**: <code>[Group](shortcut/models/group.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateGroupErrorBody](shortcut_software/errors/create_group_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateGroupErrorBody](shortcut/errors/create_group_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[UnusableEntitlementError](shortcut_software/models/unusable_entitlement_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[UnusableEntitlementError](shortcut/models/unusable_entitlement_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4203,7 +4199,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_group(group_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3GroupsResponse</code></summary>
+<summary><code>def get_group(group_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> Group</code></summary>
 
 <dl>
 <dd>
@@ -4228,7 +4224,7 @@ Send a `GET` request.
 ```python
 try:
     response = client.groups.get_group(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetGroupErrorBody
 ```
@@ -4238,7 +4234,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.groups.get_group(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetGroupErrorBody
 ```
@@ -4254,7 +4250,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>group_public_id</code> | <code>UUID</code> | The unique ID of the Group. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4264,16 +4260,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3GroupsResponse](shortcut_software/models/api_v3_groups_response.py)</code> -- Resource
+**OnSuccess**: <code>[Group](shortcut/models/group.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetGroupErrorBody](shortcut_software/errors/get_group_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetGroupErrorBody](shortcut/errors/get_group_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4337,7 +4333,7 @@ except ApiError as e:
 | <code>group_public_id</code> | <code>UUID</code> | The unique ID of the Group. |
 | <code>limit</code> | <code>int \| None</code> | The maximum number of results to return. (Defaults to 1000, max 1000)<br>**Default**: <code>None</code> |
 | <code>offset</code> | <code>int \| None</code> | The offset at which to begin returning results. (Defaults to 0)<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4347,16 +4343,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListGroupStoriesErrorBody](shortcut_software/errors/list_group_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListGroupStoriesErrorBody](shortcut/errors/list_group_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4418,7 +4414,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>archived</code> | <code>bool \| None</code> | Filter groups by their archived state. If true, returns only archived groups. If false, returns only unarchived groups. If not provided, returns all groups<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4428,16 +4424,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Group](shortcut_software/models/group.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Group](shortcut/models/group.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListGroupsErrorBody](shortcut_software/errors/list_groups_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListGroupsErrorBody](shortcut/errors/list_groups_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4448,7 +4444,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_group(group_public_id: UUID, body: UpdateGroup | UpdateGroupDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3GroupsResponse</code></summary>
+<summary><code>def update_group(group_public_id: UUID, body: UpdateGroup | UpdateGroupDict, *, request_options: RequestOptionsOrDict | None = None) -> Group</code></summary>
 
 <dl>
 <dd>
@@ -4473,7 +4469,7 @@ Send a `PUT` request.
 ```python
 try:
     response = client.groups.update_group(UUID("00000000-0000-0000-0000-000000000000"), UpdateGroup())
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateGroupErrorBody
 ```
@@ -4483,7 +4479,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.groups.update_group(UUID("00000000-0000-0000-0000-000000000000"), UpdateGroup())
-    # TODO: Handle 'response' of type ApiV3GroupsResponse
+    # TODO: Handle 'response' of type Group
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateGroupErrorBody
 ```
@@ -4499,8 +4495,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>group_public_id</code> | <code>UUID</code> | The unique ID of the Group. |
-| <code>body</code> | <code>[UpdateGroup](shortcut_software/models/update_group.py) \| [UpdateGroupDict](shortcut_software/models/update_group.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateGroup](shortcut/models/update_group.py) \| [UpdateGroupDict](shortcut/models/update_group.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4510,17 +4506,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3GroupsResponse](shortcut_software/models/api_v3_groups_response.py)</code> -- Resource
+**OnSuccess**: <code>[Group](shortcut/models/group.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateGroupErrorBody](shortcut_software/errors/update_group_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateGroupErrorBody](shortcut/errors/update_group_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[UnusableEntitlementError](shortcut_software/models/unusable_entitlement_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[UnusableEntitlementError](shortcut/models/unusable_entitlement_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4532,10 +4528,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## HealthApi
 
-> Source: [HealthApi](shortcut_software/apis/health_api.py)
+> Source: [HealthApi](shortcut/apis/health_api.py)
 
 <details>
-<summary><code>def update_health(health_public_id: UUID, body: UpdateHealth | UpdateHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3HealthResponse</code></summary>
+<summary><code>def update_health(health_public_id: UUID, body: UpdateHealth | UpdateHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> Health</code></summary>
 
 <dl>
 <dd>
@@ -4560,7 +4556,7 @@ Update an existing health status by its ID.
 ```python
 try:
     response = client.health_api.update_health(UUID("00000000-0000-0000-0000-000000000000"), UpdateHealth())
-    # TODO: Handle 'response' of type ApiV3HealthResponse
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateHealthErrorBody
 ```
@@ -4570,7 +4566,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.health_api.update_health(UUID("00000000-0000-0000-0000-000000000000"), UpdateHealth())
-    # TODO: Handle 'response' of type ApiV3HealthResponse
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateHealthErrorBody
 ```
@@ -4586,8 +4582,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>health_public_id</code> | <code>UUID</code> | The unique ID of the Health record. |
-| <code>body</code> | <code>[UpdateHealth](shortcut_software/models/update_health.py) \| [UpdateHealthDict](shortcut_software/models/update_health.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateHealth](shortcut/models/update_health.py) \| [UpdateHealthDict](shortcut/models/update_health.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4597,16 +4593,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3HealthResponse](shortcut_software/models/api_v3_health_response.py)</code> -- Resource
+**OnSuccess**: <code>[Health](shortcut/models/health.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateHealthErrorBody](shortcut_software/errors/update_health_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateHealthErrorBody](shortcut/errors/update_health_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4618,7 +4614,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Integrations
 
-> Source: [Integrations](shortcut_software/apis/integrations.py)
+> Source: [Integrations](shortcut/apis/integrations.py)
 
 <details>
 <summary><code>def create_generic_integration(body: CreateGenericIntegration | CreateGenericIntegrationDict, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
@@ -4671,8 +4667,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateGenericIntegration](shortcut_software/models/create_generic_integration.py) \| [CreateGenericIntegrationDict](shortcut_software/models/create_generic_integration.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateGenericIntegration](shortcut/models/create_generic_integration.py) \| [CreateGenericIntegrationDict](shortcut/models/create_generic_integration.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4684,14 +4680,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateGenericIntegrationErrorBody](shortcut_software/errors/create_generic_integration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateGenericIntegrationErrorBody](shortcut/errors/create_generic_integration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4751,7 +4747,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>integration_public_id</code> | <code>int</code> | Value sent with the request. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4763,14 +4759,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteGenericIntegrationErrorBody](shortcut_software/errors/delete_generic_integration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteGenericIntegrationErrorBody](shortcut/errors/delete_generic_integration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4830,7 +4826,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>integration_public_id</code> | <code>int</code> | Value sent with the request. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4842,14 +4838,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetGenericIntegrationErrorBody](shortcut_software/errors/get_generic_integration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetGenericIntegrationErrorBody](shortcut/errors/get_generic_integration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4859,12 +4855,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 </details>
 
-## IterationsApi
+## Iterations
 
-> Source: [IterationsApi](shortcut_software/apis/iterations_api.py)
+> Source: [Iterations](shortcut/apis/iterations.py)
 
 <details>
-<summary><code>def create_iteration(body: CreateIteration | CreateIterationDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3IterationsResponse</code></summary>
+<summary><code>def create_iteration(body: CreateIteration | CreateIterationDict, *, request_options: RequestOptionsOrDict | None = None) -> Iteration</code></summary>
 
 <dl>
 <dd>
@@ -4888,10 +4884,10 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.iterations_api.create_iteration(
+    response = client.iterations.create_iteration(
         CreateIteration(name="some example string", start_date="some example string", end_date="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateIterationErrorBody
 ```
@@ -4900,10 +4896,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.iterations_api.create_iteration(
+    response = await async_client.iterations.create_iteration(
         CreateIteration(name="some example string", start_date="some example string", end_date="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateIterationErrorBody
 ```
@@ -4918,8 +4914,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateIteration](shortcut_software/models/create_iteration.py) \| [CreateIterationDict](shortcut_software/models/create_iteration.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateIteration](shortcut/models/create_iteration.py) \| [CreateIterationDict](shortcut/models/create_iteration.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4929,16 +4925,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3IterationsResponse](shortcut_software/models/api_v3_iterations_response.py)</code> -- Resource
+**OnSuccess**: <code>[Iteration](shortcut/models/iteration.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateIterationErrorBody](shortcut_software/errors/create_iteration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateIterationErrorBody](shortcut/errors/create_iteration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -4973,7 +4969,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    client.iterations_api.delete_iteration(1)
+    client.iterations.delete_iteration(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteIterationErrorBody
 ```
@@ -4982,7 +4978,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.iterations_api.delete_iteration(1)
+    await async_client.iterations.delete_iteration(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteIterationErrorBody
 ```
@@ -4998,7 +4994,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>iteration_public_id</code> | <code>int</code> | The unique ID of the Iteration. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5010,14 +5006,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteIterationErrorBody](shortcut_software/errors/delete_iteration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteIterationErrorBody](shortcut/errors/delete_iteration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5052,7 +5048,7 @@ Disables Iterations for the current workspace
 
 ```python
 try:
-    client.iterations_api.disable_iterations()
+    client.iterations.disable_iterations()
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DisableIterationsErrorBody
 ```
@@ -5061,7 +5057,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.iterations_api.disable_iterations()
+    await async_client.iterations.disable_iterations()
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DisableIterationsErrorBody
 ```
@@ -5076,7 +5072,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5088,14 +5084,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DisableIterationsErrorBody](shortcut_software/errors/disable_iterations_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DisableIterationsErrorBody](shortcut/errors/disable_iterations_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5130,7 +5126,7 @@ Enables Iterations for the current workspace
 
 ```python
 try:
-    client.iterations_api.enable_iterations()
+    client.iterations.enable_iterations()
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type EnableIterationsErrorBody
 ```
@@ -5139,7 +5135,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.iterations_api.enable_iterations()
+    await async_client.iterations.enable_iterations()
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type EnableIterationsErrorBody
 ```
@@ -5154,7 +5150,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5166,14 +5162,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[EnableIterationsErrorBody](shortcut_software/errors/enable_iterations_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[EnableIterationsErrorBody](shortcut/errors/enable_iterations_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5184,7 +5180,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_iteration(iteration_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3IterationsResponse</code></summary>
+<summary><code>def get_iteration(iteration_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Iteration</code></summary>
 
 <dl>
 <dd>
@@ -5208,8 +5204,8 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.iterations_api.get_iteration(1)
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    response = client.iterations.get_iteration(1)
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetIterationErrorBody
 ```
@@ -5218,8 +5214,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.iterations_api.get_iteration(1)
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    response = await async_client.iterations.get_iteration(1)
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetIterationErrorBody
 ```
@@ -5235,7 +5231,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>iteration_public_id</code> | <code>int</code> | The unique ID of the Iteration. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5245,16 +5241,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3IterationsResponse](shortcut_software/models/api_v3_iterations_response.py)</code> -- Resource
+**OnSuccess**: <code>[Iteration](shortcut/models/iteration.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetIterationErrorBody](shortcut_software/errors/get_iteration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetIterationErrorBody](shortcut/errors/get_iteration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5289,7 +5285,7 @@ Get a list of all Stories in an Iteration.
 
 ```python
 try:
-    response = client.iterations_api.list_iteration_stories(1)
+    response = client.iterations.list_iteration_stories(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIterationStoriesErrorBody
@@ -5299,7 +5295,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.iterations_api.list_iteration_stories(1)
+    response = await async_client.iterations.list_iteration_stories(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIterationStoriesErrorBody
@@ -5317,7 +5313,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>iteration_public_id</code> | <code>int</code> | The unique ID of the Iteration. |
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Stories with their descriptions.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5327,16 +5323,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListIterationStoriesErrorBody](shortcut_software/errors/list_iteration_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListIterationStoriesErrorBody](shortcut/errors/list_iteration_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5371,7 +5367,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.iterations_api.list_iterations()
+    response = client.iterations.list_iterations()
     # TODO: Handle 'response' of type list[IterationSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIterationsErrorBody
@@ -5381,7 +5377,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.iterations_api.list_iterations()
+    response = await async_client.iterations.list_iterations()
     # TODO: Handle 'response' of type list[IterationSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIterationsErrorBody
@@ -5397,7 +5393,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5407,16 +5403,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[IterationSlim](shortcut_software/models/iteration_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[IterationSlim](shortcut/models/iteration_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListIterationsErrorBody](shortcut_software/errors/list_iterations_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListIterationsErrorBody](shortcut/errors/list_iterations_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5427,7 +5423,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_iteration(iteration_public_id: int, body: UpdateIteration | UpdateIterationDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3IterationsResponse</code></summary>
+<summary><code>def update_iteration(iteration_public_id: int, body: UpdateIteration | UpdateIterationDict, *, request_options: RequestOptionsOrDict | None = None) -> Iteration</code></summary>
 
 <dl>
 <dd>
@@ -5451,8 +5447,8 @@ Send a `PUT` request.
 
 ```python
 try:
-    response = client.iterations_api.update_iteration(1, UpdateIteration())
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    response = client.iterations.update_iteration(1, UpdateIteration())
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateIterationErrorBody
 ```
@@ -5461,8 +5457,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.iterations_api.update_iteration(1, UpdateIteration())
-    # TODO: Handle 'response' of type ApiV3IterationsResponse
+    response = await async_client.iterations.update_iteration(1, UpdateIteration())
+    # TODO: Handle 'response' of type Iteration
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateIterationErrorBody
 ```
@@ -5478,8 +5474,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>iteration_public_id</code> | <code>int</code> | The unique ID of the Iteration. |
-| <code>body</code> | <code>[UpdateIteration](shortcut_software/models/update_iteration.py) \| [UpdateIterationDict](shortcut_software/models/update_iteration.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateIteration](shortcut/models/update_iteration.py) \| [UpdateIterationDict](shortcut/models/update_iteration.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5489,16 +5485,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3IterationsResponse](shortcut_software/models/api_v3_iterations_response.py)</code> -- Resource
+**OnSuccess**: <code>[Iteration](shortcut/models/iteration.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateIterationErrorBody](shortcut_software/errors/update_iteration_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateIterationErrorBody](shortcut/errors/update_iteration_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5510,7 +5506,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## KeyResults
 
-> Source: [KeyResults](shortcut_software/apis/key_results.py)
+> Source: [KeyResults](shortcut/apis/key_results.py)
 
 <details>
 <summary><code>def get_key_result(key_result_public_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> KeyResult</code></summary>
@@ -5564,7 +5560,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>key_result_public_id</code> | <code>UUID</code> | The ID of the Key Result. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5574,16 +5570,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[KeyResult](shortcut_software/models/key_result.py)</code> -- Resource
+**OnSuccess**: <code>[KeyResult](shortcut/models/key_result.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetKeyResultErrorBody](shortcut_software/errors/get_key_result_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetKeyResultErrorBody](shortcut/errors/get_key_result_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5647,8 +5643,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>key_result_public_id</code> | <code>UUID</code> | The ID of the Key Result. |
-| <code>body</code> | <code>[UpdateKeyResult](shortcut_software/models/update_key_result.py) \| [UpdateKeyResultDict](shortcut_software/models/update_key_result.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateKeyResult](shortcut/models/update_key_result.py) \| [UpdateKeyResultDict](shortcut/models/update_key_result.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5658,16 +5654,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[KeyResult](shortcut_software/models/key_result.py)</code> -- Resource
+**OnSuccess**: <code>[KeyResult](shortcut/models/key_result.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateKeyResultErrorBody](shortcut_software/errors/update_key_result_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateKeyResultErrorBody](shortcut/errors/update_key_result_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5679,10 +5675,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Labels
 
-> Source: [Labels](shortcut_software/apis/labels.py)
+> Source: [Labels](shortcut/apis/labels.py)
 
 <details>
-<summary><code>def create_label(body: ApiV3LabelsRequest | ApiV3LabelsRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LabelsResponse</code></summary>
+<summary><code>def create_label(body: CreateLabelParams | CreateLabelParamsDict, *, request_options: RequestOptionsOrDict | None = None) -> Label</code></summary>
 
 <dl>
 <dd>
@@ -5706,8 +5702,8 @@ Create Label allows you to create a new Label in Shortcut.
 
 ```python
 try:
-    response = client.labels.create_label(ApiV3LabelsRequest(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    response = client.labels.create_label(CreateLabelParams(name="some example string"))
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateLabelErrorBody
 ```
@@ -5716,8 +5712,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.labels.create_label(ApiV3LabelsRequest(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    response = await async_client.labels.create_label(CreateLabelParams(name="some example string"))
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateLabelErrorBody
 ```
@@ -5732,8 +5728,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV3LabelsRequest](shortcut_software/models/api_v3_labels_request.py) \| [ApiV3LabelsRequestDict](shortcut_software/models/api_v3_labels_request.py)</code> | Request parameters for creating a Label on a Shortcut Story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateLabelParams](shortcut/models/create_label_params.py) \| [CreateLabelParamsDict](shortcut/models/create_label_params.py)</code> | Request parameters for creating a Label on a Shortcut Story. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5743,16 +5739,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LabelsResponse](shortcut_software/models/api_v3_labels_response.py)</code> -- Resource
+**OnSuccess**: <code>[Label](shortcut/models/label.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateLabelErrorBody](shortcut_software/errors/create_label_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateLabelErrorBody](shortcut/errors/create_label_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5812,7 +5808,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>label_public_id</code> | <code>int</code> | The unique ID of the Label. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5824,14 +5820,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteLabelErrorBody](shortcut_software/errors/delete_label_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteLabelErrorBody](shortcut/errors/delete_label_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5842,7 +5838,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_label(label_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LabelsResponse</code></summary>
+<summary><code>def get_label(label_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Label</code></summary>
 
 <dl>
 <dd>
@@ -5867,7 +5863,7 @@ Get Label returns information about the selected Label.
 ```python
 try:
     response = client.labels.get_label(1)
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLabelErrorBody
 ```
@@ -5877,7 +5873,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.labels.get_label(1)
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLabelErrorBody
 ```
@@ -5893,7 +5889,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>label_public_id</code> | <code>int</code> | The unique ID of the Label. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5903,16 +5899,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LabelsResponse](shortcut_software/models/api_v3_labels_response.py)</code> -- Resource
+**OnSuccess**: <code>[Label](shortcut/models/label.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetLabelErrorBody](shortcut_software/errors/get_label_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetLabelErrorBody](shortcut/errors/get_label_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -5974,7 +5970,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>label_public_id</code> | <code>int</code> | The unique ID of the Label. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -5984,16 +5980,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EpicSlim](shortcut_software/models/epic_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EpicSlim](shortcut/models/epic_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListLabelEpicsErrorBody](shortcut_software/errors/list_label_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListLabelEpicsErrorBody](shortcut/errors/list_label_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6056,7 +6052,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>label_public_id</code> | <code>int</code> | The unique ID of the Label. |
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Stories with their descriptions.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6066,16 +6062,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListLabelStoriesErrorBody](shortcut_software/errors/list_label_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListLabelStoriesErrorBody](shortcut/errors/list_label_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6137,7 +6133,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>slim</code> | <code>bool \| None</code> | A true/false boolean indicating if the slim versions of the Label should be returned.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6147,16 +6143,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Label](shortcut_software/models/label.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Label](shortcut/models/label.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListLabelsErrorBody](shortcut_software/errors/list_labels_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListLabelsErrorBody](shortcut/errors/list_labels_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6167,7 +6163,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_label(label_public_id: int, body: UpdateLabel | UpdateLabelDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LabelsResponse</code></summary>
+<summary><code>def update_label(label_public_id: int, body: UpdateLabel | UpdateLabelDict, *, request_options: RequestOptionsOrDict | None = None) -> Label</code></summary>
 
 <dl>
 <dd>
@@ -6192,7 +6188,7 @@ Update Label allows you to replace a Label name with another name. If you try to
 ```python
 try:
     response = client.labels.update_label(1, UpdateLabel())
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateLabelErrorBody
 ```
@@ -6202,7 +6198,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.labels.update_label(1, UpdateLabel())
-    # TODO: Handle 'response' of type ApiV3LabelsResponse
+    # TODO: Handle 'response' of type Label
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateLabelErrorBody
 ```
@@ -6218,8 +6214,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>label_public_id</code> | <code>int</code> | The unique ID of the Label you wish to update. |
-| <code>body</code> | <code>[UpdateLabel](shortcut_software/models/update_label.py) \| [UpdateLabelDict](shortcut_software/models/update_label.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateLabel](shortcut/models/update_label.py) \| [UpdateLabelDict](shortcut/models/update_label.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6229,16 +6225,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LabelsResponse](shortcut_software/models/api_v3_labels_response.py)</code> -- Resource
+**OnSuccess**: <code>[Label](shortcut/models/label.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateLabelErrorBody](shortcut_software/errors/update_label_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateLabelErrorBody](shortcut/errors/update_label_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6250,10 +6246,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## LinkedFiles
 
-> Source: [LinkedFiles](shortcut_software/apis/linked_files.py)
+> Source: [LinkedFiles](shortcut/apis/linked_files.py)
 
 <details>
-<summary><code>def create_linked_file(body: CreateLinkedFile | CreateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LinkedFilesResponse</code></summary>
+<summary><code>def create_linked_file(body: CreateLinkedFile | CreateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None) -> LinkedFile</code></summary>
 
 <dl>
 <dd>
@@ -6278,9 +6274,9 @@ Create Linked File allows you to create a new Linked File in Shortcut.
 ```python
 try:
     response = client.linked_files.create_linked_file(
-        CreateLinkedFile(name="some example string", type_=Type1.GOOGLE, url="some example string")
+        CreateLinkedFile(name="some example string", type_=TypeShortcutLinkedFilesApi.GOOGLE, url="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateLinkedFileErrorBody
 ```
@@ -6290,9 +6286,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.linked_files.create_linked_file(
-        CreateLinkedFile(name="some example string", type_=Type1.GOOGLE, url="some example string")
+        CreateLinkedFile(name="some example string", type_=TypeShortcutLinkedFilesApi.GOOGLE, url="some example string")
     )
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateLinkedFileErrorBody
 ```
@@ -6307,8 +6303,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateLinkedFile](shortcut_software/models/create_linked_file.py) \| [CreateLinkedFileDict](shortcut_software/models/create_linked_file.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateLinkedFile](shortcut/models/create_linked_file.py) \| [CreateLinkedFileDict](shortcut/models/create_linked_file.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6318,16 +6314,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LinkedFilesResponse](shortcut_software/models/api_v3_linked_files_response.py)</code> -- Resource
+**OnSuccess**: <code>[LinkedFile](shortcut/models/linked_file.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateLinkedFileErrorBody](shortcut_software/errors/create_linked_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateLinkedFileErrorBody](shortcut/errors/create_linked_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6387,7 +6383,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>linked_file_public_id</code> | <code>int</code> | The unique identifier of the linked file. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6399,14 +6395,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteLinkedFileErrorBody](shortcut_software/errors/delete_linked_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteLinkedFileErrorBody](shortcut/errors/delete_linked_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6417,7 +6413,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_linked_file(linked_file_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LinkedFilesResponse</code></summary>
+<summary><code>def get_linked_file(linked_file_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> LinkedFile</code></summary>
 
 <dl>
 <dd>
@@ -6442,7 +6438,7 @@ Get File returns information about the selected Linked File.
 ```python
 try:
     response = client.linked_files.get_linked_file(1)
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLinkedFileErrorBody
 ```
@@ -6452,7 +6448,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.linked_files.get_linked_file(1)
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLinkedFileErrorBody
 ```
@@ -6468,7 +6464,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>linked_file_public_id</code> | <code>int</code> | The unique identifier of the linked file. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6478,16 +6474,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LinkedFilesResponse](shortcut_software/models/api_v3_linked_files_response.py)</code> -- Resource
+**OnSuccess**: <code>[LinkedFile](shortcut/models/linked_file.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetLinkedFileErrorBody](shortcut_software/errors/get_linked_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetLinkedFileErrorBody](shortcut/errors/get_linked_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6548,7 +6544,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6558,16 +6554,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[LinkedFile](shortcut_software/models/linked_file.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[LinkedFile](shortcut/models/linked_file.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListLinkedFilesErrorBody](shortcut_software/errors/list_linked_files_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListLinkedFilesErrorBody](shortcut/errors/list_linked_files_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6578,7 +6574,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_linked_file(linked_file_public_id: int, body: UpdateLinkedFile | UpdateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3LinkedFilesResponse</code></summary>
+<summary><code>def update_linked_file(linked_file_public_id: int, body: UpdateLinkedFile | UpdateLinkedFileDict, *, request_options: RequestOptionsOrDict | None = None) -> LinkedFile</code></summary>
 
 <dl>
 <dd>
@@ -6603,7 +6599,7 @@ Updated Linked File allows you to update properties of a previously attached Lin
 ```python
 try:
     response = client.linked_files.update_linked_file(1, UpdateLinkedFile())
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateLinkedFileErrorBody
 ```
@@ -6613,7 +6609,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.linked_files.update_linked_file(1, UpdateLinkedFile())
-    # TODO: Handle 'response' of type ApiV3LinkedFilesResponse
+    # TODO: Handle 'response' of type LinkedFile
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateLinkedFileErrorBody
 ```
@@ -6629,8 +6625,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>linked_file_public_id</code> | <code>int</code> | The unique identifier of the linked file. |
-| <code>body</code> | <code>[UpdateLinkedFile](shortcut_software/models/update_linked_file.py) \| [UpdateLinkedFileDict](shortcut_software/models/update_linked_file.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateLinkedFile](shortcut/models/update_linked_file.py) \| [UpdateLinkedFileDict](shortcut/models/update_linked_file.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6640,16 +6636,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3LinkedFilesResponse](shortcut_software/models/api_v3_linked_files_response.py)</code> -- Resource
+**OnSuccess**: <code>[LinkedFile](shortcut/models/linked_file.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateLinkedFileErrorBody](shortcut_software/errors/update_linked_file_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateLinkedFileErrorBody](shortcut/errors/update_linked_file_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6661,7 +6657,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## MemberApi
 
-> Source: [MemberApi](shortcut_software/apis/member_api.py)
+> Source: [MemberApi](shortcut/apis/member_api.py)
 
 <details>
 <summary><code>def get_current_member_info(*, request_options: RequestOptionsOrDict | None = None) -> MemberInfo</code></summary>
@@ -6714,7 +6710,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6724,16 +6720,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MemberInfo](shortcut_software/models/member_info.py)</code> -- Resource
+**OnSuccess**: <code>[MemberInfo](shortcut/models/member_info.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetCurrentMemberInfoErrorBody](shortcut_software/errors/get_current_member_info_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetCurrentMemberInfoErrorBody](shortcut/errors/get_current_member_info_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6745,10 +6741,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Members
 
-> Source: [Members](shortcut_software/apis/members.py)
+> Source: [Members](shortcut/apis/members.py)
 
 <details>
-<summary><code>def get_member(member_public_id: UUID, *, org_public_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3MembersResponse</code></summary>
+<summary><code>def get_member(member_public_id: UUID, *, org_public_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> Member</code></summary>
 
 <dl>
 <dd>
@@ -6773,7 +6769,7 @@ Returns information about a Member.
 ```python
 try:
     response = client.members.get_member(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3MembersResponse
+    # TODO: Handle 'response' of type Member
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMemberErrorBody
 ```
@@ -6783,7 +6779,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.members.get_member(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ApiV3MembersResponse
+    # TODO: Handle 'response' of type Member
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMemberErrorBody
 ```
@@ -6800,7 +6796,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>member_public_id</code> | <code>UUID</code> | The Member's unique ID. |
 | <code>org_public_id</code> | <code>UUID \| None</code> | The unique ID of the Organization to limit the lookup to.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6810,16 +6806,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3MembersResponse](shortcut_software/models/api_v3_members_response.py)</code> -- Resource
+**OnSuccess**: <code>[Member](shortcut/models/member.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetMemberErrorBody](shortcut_software/errors/get_member_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetMemberErrorBody](shortcut/errors/get_member_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6882,7 +6878,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>org_public_id</code> | <code>UUID \| None</code> | The unique ID of the Organization to limit the list to.<br>**Default**: <code>None</code> |
 | <code>disabled</code> | <code>bool \| None</code> | Filter members by their disabled state. If true, return only disabled members. If false, return only enabled members.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6892,16 +6888,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Member](shortcut_software/models/member.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Member](shortcut/models/member.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListMembersErrorBody](shortcut_software/errors/list_members_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListMembersErrorBody](shortcut/errors/list_members_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -6911,12 +6907,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 </details>
 
-## MilestonesApi
+## Milestones
 
-> Source: [MilestonesApi](shortcut_software/apis/milestones_api.py)
+> Source: [Milestones](shortcut/apis/milestones.py)
 
 <details>
-<summary><code>def create_milestone(body: CreateMilestone | CreateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3MilestonesResponse</code></summary>
+<summary><code>def create_milestone(body: CreateMilestone | CreateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> Milestone</code></summary>
 
 <dl>
 <dd>
@@ -6940,8 +6936,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    response = client.milestones_api.create_milestone(CreateMilestone(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = client.milestones.create_milestone(CreateMilestone(name="some example string"))
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateMilestoneErrorBody
 ```
@@ -6950,8 +6946,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.milestones_api.create_milestone(CreateMilestone(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = await async_client.milestones.create_milestone(CreateMilestone(name="some example string"))
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateMilestoneErrorBody
 ```
@@ -6966,8 +6962,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateMilestone](shortcut_software/models/create_milestone.py) \| [CreateMilestoneDict](shortcut_software/models/create_milestone.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateMilestone](shortcut/models/create_milestone.py) \| [CreateMilestoneDict](shortcut/models/create_milestone.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -6977,17 +6973,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3MilestonesResponse](shortcut_software/models/api_v3_milestones_response.py)</code> -- Resource
+**OnSuccess**: <code>[Milestone](shortcut/models/milestone.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateMilestoneErrorBody](shortcut_software/errors/create_milestone_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateMilestoneErrorBody](shortcut/errors/create_milestone_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[UnusableEntitlementError](shortcut_software/models/unusable_entitlement_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[UnusableEntitlementError](shortcut/models/unusable_entitlement_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7022,7 +7018,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    client.milestones_api.delete_milestone(1)
+    client.milestones.delete_milestone(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMilestoneErrorBody
 ```
@@ -7031,7 +7027,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.milestones_api.delete_milestone(1)
+    await async_client.milestones.delete_milestone(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMilestoneErrorBody
 ```
@@ -7047,7 +7043,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>milestone_public_id</code> | <code>int</code> | The ID of the Milestone. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7059,14 +7055,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteMilestoneErrorBody](shortcut_software/errors/delete_milestone_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteMilestoneErrorBody](shortcut/errors/delete_milestone_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7077,7 +7073,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_milestone(milestone_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3MilestonesResponse</code></summary>
+<summary><code>def get_milestone(milestone_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Milestone</code></summary>
 
 <dl>
 <dd>
@@ -7101,8 +7097,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    response = client.milestones_api.get_milestone(1)
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = client.milestones.get_milestone(1)
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMilestoneErrorBody
 ```
@@ -7111,8 +7107,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.milestones_api.get_milestone(1)
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = await async_client.milestones.get_milestone(1)
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMilestoneErrorBody
 ```
@@ -7128,7 +7124,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>milestone_public_id</code> | <code>int</code> | The ID of the Milestone. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7138,16 +7134,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3MilestonesResponse](shortcut_software/models/api_v3_milestones_response.py)</code> -- Resource
+**OnSuccess**: <code>[Milestone](shortcut/models/milestone.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetMilestoneErrorBody](shortcut_software/errors/get_milestone_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetMilestoneErrorBody](shortcut/errors/get_milestone_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7182,7 +7178,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    response = client.milestones_api.list_milestone_epics(1)
+    response = client.milestones.list_milestone_epics(1)
     # TODO: Handle 'response' of type list[EpicSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListMilestoneEpicsErrorBody
@@ -7192,7 +7188,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.milestones_api.list_milestone_epics(1)
+    response = await async_client.milestones.list_milestone_epics(1)
     # TODO: Handle 'response' of type list[EpicSlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListMilestoneEpicsErrorBody
@@ -7209,7 +7205,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>milestone_public_id</code> | <code>int</code> | The ID of the Milestone. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7219,16 +7215,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EpicSlim](shortcut_software/models/epic_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EpicSlim](shortcut/models/epic_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListMilestoneEpicsErrorBody](shortcut_software/errors/list_milestone_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListMilestoneEpicsErrorBody](shortcut/errors/list_milestone_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7263,7 +7259,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    response = client.milestones_api.list_milestones()
+    response = client.milestones.list_milestones()
     # TODO: Handle 'response' of type list[Milestone]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListMilestonesErrorBody
@@ -7273,7 +7269,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.milestones_api.list_milestones()
+    response = await async_client.milestones.list_milestones()
     # TODO: Handle 'response' of type list[Milestone]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListMilestonesErrorBody
@@ -7289,7 +7285,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7299,16 +7295,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Milestone](shortcut_software/models/milestone.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Milestone](shortcut/models/milestone.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListMilestonesErrorBody](shortcut_software/errors/list_milestones_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListMilestonesErrorBody](shortcut/errors/list_milestones_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7319,7 +7315,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_milestone(milestone_public_id: int, body: UpdateMilestone | UpdateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3MilestonesResponse</code></summary>
+<summary><code>def update_milestone(milestone_public_id: int, body: UpdateMilestone | UpdateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> Milestone</code></summary>
 
 <dl>
 <dd>
@@ -7343,8 +7339,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ```python
 try:
-    response = client.milestones_api.update_milestone(1, UpdateMilestone())
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = client.milestones.update_milestone(1, UpdateMilestone())
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMilestoneErrorBody
 ```
@@ -7353,8 +7349,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.milestones_api.update_milestone(1, UpdateMilestone())
-    # TODO: Handle 'response' of type ApiV3MilestonesResponse
+    response = await async_client.milestones.update_milestone(1, UpdateMilestone())
+    # TODO: Handle 'response' of type Milestone
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMilestoneErrorBody
 ```
@@ -7370,8 +7366,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>milestone_public_id</code> | <code>int</code> | The ID of the Milestone. |
-| <code>body</code> | <code>[UpdateMilestone](shortcut_software/models/update_milestone.py) \| [UpdateMilestoneDict](shortcut_software/models/update_milestone.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateMilestone](shortcut/models/update_milestone.py) \| [UpdateMilestoneDict](shortcut/models/update_milestone.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7381,16 +7377,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3MilestonesResponse](shortcut_software/models/api_v3_milestones_response.py)</code> -- Resource
+**OnSuccess**: <code>[Milestone](shortcut/models/milestone.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateMilestoneErrorBody](shortcut_software/errors/update_milestone_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateMilestoneErrorBody](shortcut/errors/update_milestone_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7402,10 +7398,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Objectives
 
-> Source: [Objectives](shortcut_software/apis/objectives.py)
+> Source: [Objectives](shortcut/apis/objectives.py)
 
 <details>
-<summary><code>def create_objective(body: CreateMilestone | CreateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ObjectivesResponse</code></summary>
+<summary><code>def create_objective(body: CreateObjective | CreateObjectiveDict, *, request_options: RequestOptionsOrDict | None = None) -> Objective</code></summary>
 
 <dl>
 <dd>
@@ -7429,8 +7425,8 @@ Create Objective allows you to create a new Objective in Shortcut.
 
 ```python
 try:
-    response = client.objectives.create_objective(CreateMilestone(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    response = client.objectives.create_objective(CreateObjective(name="some example string"))
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateObjectiveErrorBody
 ```
@@ -7439,8 +7435,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.objectives.create_objective(CreateMilestone(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    response = await async_client.objectives.create_objective(CreateObjective(name="some example string"))
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateObjectiveErrorBody
 ```
@@ -7455,8 +7451,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateMilestone](shortcut_software/models/create_milestone.py) \| [CreateMilestoneDict](shortcut_software/models/create_milestone.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateObjective](shortcut/models/create_objective.py) \| [CreateObjectiveDict](shortcut/models/create_objective.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7466,17 +7462,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ObjectivesResponse](shortcut_software/models/api_v3_objectives_response.py)</code> -- Resource
+**OnSuccess**: <code>[Objective](shortcut/models/objective.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateObjectiveErrorBody](shortcut_software/errors/create_objective_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateObjectiveErrorBody](shortcut/errors/create_objective_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| 403 | <code>[UnusableEntitlementError](shortcut_software/models/unusable_entitlement_error.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| 403 | <code>[UnusableEntitlementError](shortcut/models/unusable_entitlement_error.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7487,7 +7483,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_objective_health(objective_public_id: int, body: CreateEpicHealth | CreateEpicHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ObjectivesHealthResponse</code></summary>
+<summary><code>def create_objective_health(objective_public_id: int, body: CreateObjectiveHealth | CreateObjectiveHealthDict, *, request_options: RequestOptionsOrDict | None = None) -> Health</code></summary>
 
 <dl>
 <dd>
@@ -7511,8 +7507,10 @@ Create a new health status for the specified Objective.
 
 ```python
 try:
-    response = client.objectives.create_objective_health(1, CreateEpicHealth(status=Status1.AT_RISK))
-    # TODO: Handle 'response' of type ApiV3ObjectivesHealthResponse
+    response = client.objectives.create_objective_health(
+        1, CreateObjectiveHealth(status=StatusCreateObjectiveHealth.AT_RISK)
+    )
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateObjectiveHealthErrorBody
 ```
@@ -7521,8 +7519,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.objectives.create_objective_health(1, CreateEpicHealth(status=Status1.AT_RISK))
-    # TODO: Handle 'response' of type ApiV3ObjectivesHealthResponse
+    response = await async_client.objectives.create_objective_health(
+        1, CreateObjectiveHealth(status=StatusCreateObjectiveHealth.AT_RISK)
+    )
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateObjectiveHealthErrorBody
 ```
@@ -7538,8 +7538,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The unique ID of the Objective. |
-| <code>body</code> | <code>[CreateEpicHealth](shortcut_software/models/create_epic_health.py) \| [CreateEpicHealthDict](shortcut_software/models/create_epic_health.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateObjectiveHealth](shortcut/models/create_objective_health.py) \| [CreateObjectiveHealthDict](shortcut/models/create_objective_health.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7549,16 +7549,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ObjectivesHealthResponse](shortcut_software/models/api_v3_objectives_health_response.py)</code> -- Resource
+**OnSuccess**: <code>[Health](shortcut/models/health.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateObjectiveHealthErrorBody](shortcut_software/errors/create_objective_health_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateObjectiveHealthErrorBody](shortcut/errors/create_objective_health_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7618,7 +7618,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The ID of the Objective. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7630,14 +7630,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteObjectiveErrorBody](shortcut_software/errors/delete_objective_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteObjectiveErrorBody](shortcut/errors/delete_objective_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7648,7 +7648,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_objective(objective_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ObjectivesResponse</code></summary>
+<summary><code>def get_objective(objective_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Objective</code></summary>
 
 <dl>
 <dd>
@@ -7673,7 +7673,7 @@ Get Objective returns information about a chosen Objective.
 ```python
 try:
     response = client.objectives.get_objective(1)
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetObjectiveErrorBody
 ```
@@ -7683,7 +7683,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.objectives.get_objective(1)
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetObjectiveErrorBody
 ```
@@ -7699,7 +7699,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The ID of the Objective. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7709,16 +7709,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ObjectivesResponse](shortcut_software/models/api_v3_objectives_response.py)</code> -- Resource
+**OnSuccess**: <code>[Objective](shortcut/models/objective.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetObjectiveErrorBody](shortcut_software/errors/get_objective_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetObjectiveErrorBody](shortcut/errors/get_objective_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7729,7 +7729,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_objective_health(objective_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ObjectivesHealthResponse</code></summary>
+<summary><code>def get_objective_health(objective_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Health</code></summary>
 
 <dl>
 <dd>
@@ -7754,7 +7754,7 @@ Get the current health for the specified Objective.
 ```python
 try:
     response = client.objectives.get_objective_health(1)
-    # TODO: Handle 'response' of type ApiV3ObjectivesHealthResponse
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetObjectiveHealthErrorBody
 ```
@@ -7764,7 +7764,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.objectives.get_objective_health(1)
-    # TODO: Handle 'response' of type ApiV3ObjectivesHealthResponse
+    # TODO: Handle 'response' of type Health
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetObjectiveHealthErrorBody
 ```
@@ -7780,7 +7780,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The unique ID of the Objective. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7790,16 +7790,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ObjectivesHealthResponse](shortcut_software/models/api_v3_objectives_health_response.py)</code> -- Resource
+**OnSuccess**: <code>[Health](shortcut/models/health.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetObjectiveHealthErrorBody](shortcut_software/errors/get_objective_health_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetObjectiveHealthErrorBody](shortcut/errors/get_objective_health_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7861,7 +7861,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The ID of the Objective. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7871,16 +7871,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[EpicSlim](shortcut_software/models/epic_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[EpicSlim](shortcut/models/epic_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListObjectiveEpicsErrorBody](shortcut_software/errors/list_objective_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListObjectiveEpicsErrorBody](shortcut/errors/list_objective_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -7942,7 +7942,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The unique ID of the Objective. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -7952,16 +7952,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Health](shortcut_software/models/health.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Health](shortcut/models/health.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListObjectiveHealthsErrorBody](shortcut_software/errors/list_objective_healths_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListObjectiveHealthsErrorBody](shortcut/errors/list_objective_healths_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8022,7 +8022,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8032,16 +8032,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Objective](shortcut_software/models/objective.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Objective](shortcut/models/objective.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListObjectivesErrorBody](shortcut_software/errors/list_objectives_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListObjectivesErrorBody](shortcut/errors/list_objectives_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8052,7 +8052,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_objective(objective_public_id: int, body: UpdateMilestone | UpdateMilestoneDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ObjectivesResponse</code></summary>
+<summary><code>def update_objective(objective_public_id: int, body: UpdateObjective | UpdateObjectiveDict, *, request_options: RequestOptionsOrDict | None = None) -> Objective</code></summary>
 
 <dl>
 <dd>
@@ -8076,8 +8076,8 @@ Update Objective can be used to update Objective properties.
 
 ```python
 try:
-    response = client.objectives.update_objective(1, UpdateMilestone())
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    response = client.objectives.update_objective(1, UpdateObjective())
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateObjectiveErrorBody
 ```
@@ -8086,8 +8086,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.objectives.update_objective(1, UpdateMilestone())
-    # TODO: Handle 'response' of type ApiV3ObjectivesResponse
+    response = await async_client.objectives.update_objective(1, UpdateObjective())
+    # TODO: Handle 'response' of type Objective
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateObjectiveErrorBody
 ```
@@ -8103,8 +8103,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>objective_public_id</code> | <code>int</code> | The ID of the Objective. |
-| <code>body</code> | <code>[UpdateMilestone](shortcut_software/models/update_milestone.py) \| [UpdateMilestoneDict](shortcut_software/models/update_milestone.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateObjective](shortcut/models/update_objective.py) \| [UpdateObjectiveDict](shortcut/models/update_objective.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8114,16 +8114,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ObjectivesResponse](shortcut_software/models/api_v3_objectives_response.py)</code> -- Resource
+**OnSuccess**: <code>[Objective](shortcut/models/objective.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateObjectiveErrorBody](shortcut_software/errors/update_objective_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateObjectiveErrorBody](shortcut/errors/update_objective_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8135,10 +8135,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Projects
 
-> Source: [Projects](shortcut_software/apis/projects.py)
+> Source: [Projects](shortcut/apis/projects.py)
 
 <details>
-<summary><code>def create_project(body: CreateProject | CreateProjectDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ProjectsResponse</code></summary>
+<summary><code>def create_project(body: CreateProject | CreateProjectDict, *, request_options: RequestOptionsOrDict | None = None) -> Project</code></summary>
 
 <dl>
 <dd>
@@ -8163,7 +8163,7 @@ Create Project is used to create a new Shortcut Project.
 ```python
 try:
     response = client.projects.create_project(CreateProject(name="some example string", team_id=1))
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateProjectErrorBody
 ```
@@ -8173,7 +8173,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.projects.create_project(CreateProject(name="some example string", team_id=1))
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateProjectErrorBody
 ```
@@ -8188,8 +8188,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateProject](shortcut_software/models/create_project.py) \| [CreateProjectDict](shortcut_software/models/create_project.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateProject](shortcut/models/create_project.py) \| [CreateProjectDict](shortcut/models/create_project.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8199,16 +8199,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ProjectsResponse](shortcut_software/models/api_v3_projects_response.py)</code> -- Resource
+**OnSuccess**: <code>[Project](shortcut/models/project.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateProjectErrorBody](shortcut_software/errors/create_project_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateProjectErrorBody](shortcut/errors/create_project_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8268,7 +8268,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>project_public_id</code> | <code>int</code> | The unique ID of the Project. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8280,14 +8280,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteProjectErrorBody](shortcut_software/errors/delete_project_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteProjectErrorBody](shortcut/errors/delete_project_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8298,7 +8298,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_project(project_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ProjectsResponse</code></summary>
+<summary><code>def get_project(project_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Project</code></summary>
 
 <dl>
 <dd>
@@ -8323,7 +8323,7 @@ Get Project returns information about the selected Project.
 ```python
 try:
     response = client.projects.get_project(1)
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetProjectErrorBody
 ```
@@ -8333,7 +8333,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.projects.get_project(1)
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetProjectErrorBody
 ```
@@ -8349,7 +8349,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>project_public_id</code> | <code>int</code> | The unique ID of the Project. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8359,16 +8359,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ProjectsResponse](shortcut_software/models/api_v3_projects_response.py)</code> -- Resource
+**OnSuccess**: <code>[Project](shortcut/models/project.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetProjectErrorBody](shortcut_software/errors/get_project_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetProjectErrorBody](shortcut/errors/get_project_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8429,7 +8429,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8439,16 +8439,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Project](shortcut_software/models/project.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Project](shortcut/models/project.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListProjectsErrorBody](shortcut_software/errors/list_projects_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListProjectsErrorBody](shortcut/errors/list_projects_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8511,7 +8511,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>project_public_id</code> | <code>int</code> | The unique ID of the Project. |
 | <code>includes_description</code> | <code>bool \| None</code> | A true/false boolean indicating whether to return Stories with their descriptions.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8521,16 +8521,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListStoriesErrorBody](shortcut_software/errors/list_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListStoriesErrorBody](shortcut/errors/list_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8541,7 +8541,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_project(project_public_id: int, body: UpdateProject | UpdateProjectDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3ProjectsResponse</code></summary>
+<summary><code>def update_project(project_public_id: int, body: UpdateProject | UpdateProjectDict, *, request_options: RequestOptionsOrDict | None = None) -> Project</code></summary>
 
 <dl>
 <dd>
@@ -8566,7 +8566,7 @@ Update Project can be used to change properties of a Project.
 ```python
 try:
     response = client.projects.update_project(1, UpdateProject())
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateProjectErrorBody
 ```
@@ -8576,7 +8576,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.projects.update_project(1, UpdateProject())
-    # TODO: Handle 'response' of type ApiV3ProjectsResponse
+    # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateProjectErrorBody
 ```
@@ -8592,8 +8592,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>project_public_id</code> | <code>int</code> | The unique ID of the Project. |
-| <code>body</code> | <code>[UpdateProject](shortcut_software/models/update_project.py) \| [UpdateProjectDict](shortcut_software/models/update_project.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateProject](shortcut/models/update_project.py) \| [UpdateProjectDict](shortcut/models/update_project.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8603,16 +8603,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3ProjectsResponse](shortcut_software/models/api_v3_projects_response.py)</code> -- Resource
+**OnSuccess**: <code>[Project](shortcut/models/project.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateProjectErrorBody](shortcut_software/errors/update_project_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateProjectErrorBody](shortcut/errors/update_project_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8624,10 +8624,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Repositories
 
-> Source: [Repositories](shortcut_software/apis/repositories.py)
+> Source: [Repositories](shortcut/apis/repositories.py)
 
 <details>
-<summary><code>def get_repository(repo_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3RepositoriesResponse</code></summary>
+<summary><code>def get_repository(repo_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Repository</code></summary>
 
 <dl>
 <dd>
@@ -8652,7 +8652,7 @@ Get Repository returns information about the selected Repository.
 ```python
 try:
     response = client.repositories.get_repository(1)
-    # TODO: Handle 'response' of type ApiV3RepositoriesResponse
+    # TODO: Handle 'response' of type Repository
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetRepositoryErrorBody
 ```
@@ -8662,7 +8662,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.repositories.get_repository(1)
-    # TODO: Handle 'response' of type ApiV3RepositoriesResponse
+    # TODO: Handle 'response' of type Repository
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetRepositoryErrorBody
 ```
@@ -8678,7 +8678,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>repo_public_id</code> | <code>int</code> | The unique ID of the Repository. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8688,16 +8688,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3RepositoriesResponse](shortcut_software/models/api_v3_repositories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Repository](shortcut/models/repository.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetRepositoryErrorBody](shortcut_software/errors/get_repository_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetRepositoryErrorBody](shortcut/errors/get_repository_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8758,7 +8758,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8768,16 +8768,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Repository](shortcut_software/models/repository.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Repository](shortcut/models/repository.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListRepositoriesErrorBody](shortcut_software/errors/list_repositories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListRepositoriesErrorBody](shortcut/errors/list_repositories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8789,10 +8789,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Search
 
-> Source: [Search](shortcut_software/apis/search.py)
+> Source: [Search](shortcut/apis/search.py)
 
 <details>
-<summary><code>def search(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchResponse</code></summary>
+<summary><code>def search(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> SearchResults</code></summary>
 
 <dl>
 <dd>
@@ -8817,7 +8817,7 @@ Search lets you search Epics and Stories based on desired parameters. Since orde
 ```python
 try:
     response = client.search.search("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchResponse
+    # TODO: Handle 'response' of type SearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchErrorBody
 ```
@@ -8827,7 +8827,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchResponse
+    # TODO: Handle 'response' of type SearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchErrorBody
 ```
@@ -8844,10 +8844,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8857,17 +8857,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchResponse](shortcut_software/models/api_v3_search_response.py)</code> -- Resource
+**OnSuccess**: <code>[SearchResults](shortcut/models/search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchErrorBody](shortcut_software/errors/search_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchErrorBody](shortcut/errors/search_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3Search400ErrorSearch](shortcut_software/models/api_v3_search400_error_search.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8878,7 +8878,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_documents(title: str, *, archived: bool | None = None, created_by_me: bool | None = None, followed_by_me: bool | None = None, page_size: int | None = None, next_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchDocumentsResponse</code></summary>
+<summary><code>def search_documents(title: str, *, archived: bool | None = None, created_by_me: bool | None = None, followed_by_me: bool | None = None, page_size: int | None = None, next_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> DocSearchResults</code></summary>
 
 <dl>
 <dd>
@@ -8904,7 +8904,7 @@ Supports structured filters: title, archived, created_by_me, followed_by_me.
 ```python
 try:
     response = client.search.search_documents("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchDocumentsResponse
+    # TODO: Handle 'response' of type DocSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchDocumentsErrorBody
 ```
@@ -8914,7 +8914,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_documents("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchDocumentsResponse
+    # TODO: Handle 'response' of type DocSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchDocumentsErrorBody
 ```
@@ -8935,7 +8935,7 @@ except ApiError as e:
 | <code>followed_by_me</code> | <code>bool \| None</code> | When true, find documents that the current user is following. When false, find documents NOT followed.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -8945,18 +8945,18 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchDocumentsResponse](shortcut_software/models/api_v3_search_documents_response.py)</code> -- Resource
+**OnSuccess**: <code>[DocSearchResults](shortcut/models/doc_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchDocumentsErrorBody](shortcut_software/errors/search_documents_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchDocumentsErrorBody](shortcut/errors/search_documents_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchDocuments400ErrorSearchDocuments](shortcut_software/models/api_v3_search_documents400_error_search_documents.py)</code> |
-| 403 | <code>[DisabledFeatureError](shortcut_software/models/disabled_feature_error.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 403 | <code>[DisabledFeatureError](shortcut/models/disabled_feature_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -8967,7 +8967,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_epics(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchEpicsResponse</code></summary>
+<summary><code>def search_epics(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> EpicSearchResults</code></summary>
 
 <dl>
 <dd>
@@ -8992,7 +8992,7 @@ Search Epics lets you search Epics based on desired parameters. Since ordering o
 ```python
 try:
     response = client.search.search_epics("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchEpicsResponse
+    # TODO: Handle 'response' of type EpicSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchEpicsErrorBody
 ```
@@ -9002,7 +9002,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_epics("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchEpicsResponse
+    # TODO: Handle 'response' of type EpicSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchEpicsErrorBody
 ```
@@ -9019,10 +9019,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9032,17 +9032,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchEpicsResponse](shortcut_software/models/api_v3_search_epics_response.py)</code> -- Resource
+**OnSuccess**: <code>[EpicSearchResults](shortcut/models/epic_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchEpicsErrorBody](shortcut_software/errors/search_epics_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchEpicsErrorBody](shortcut/errors/search_epics_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchEpics400ErrorSearchEpics](shortcut_software/models/api_v3_search_epics400_error_search_epics.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9053,7 +9053,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_iterations(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchIterationsResponse</code></summary>
+<summary><code>def search_iterations(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> IterationSearchResults</code></summary>
 
 <dl>
 <dd>
@@ -9078,7 +9078,7 @@ Search Iterations lets you search Iterations based on desired parameters. Since 
 ```python
 try:
     response = client.search.search_iterations("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchIterationsResponse
+    # TODO: Handle 'response' of type IterationSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchIterationsErrorBody
 ```
@@ -9088,7 +9088,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_iterations("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchIterationsResponse
+    # TODO: Handle 'response' of type IterationSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchIterationsErrorBody
 ```
@@ -9105,10 +9105,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9118,17 +9118,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchIterationsResponse](shortcut_software/models/api_v3_search_iterations_response.py)</code> -- Resource
+**OnSuccess**: <code>[IterationSearchResults](shortcut/models/iteration_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchIterationsErrorBody](shortcut_software/errors/search_iterations_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchIterationsErrorBody](shortcut/errors/search_iterations_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchIterations400ErrorSearchIterations](shortcut_software/models/api_v3_search_iterations400_error_search_iterations.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9139,7 +9139,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_milestones(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchMilestonesResponse</code></summary>
+<summary><code>def search_milestones(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ObjectiveSearchResults</code></summary>
 
 <dl>
 <dd>
@@ -9164,7 +9164,7 @@ Search Milestones lets you search Milestones based on desired parameters. Since 
 ```python
 try:
     response = client.search.search_milestones("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchMilestonesResponse
+    # TODO: Handle 'response' of type ObjectiveSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchMilestonesErrorBody
 ```
@@ -9174,7 +9174,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_milestones("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchMilestonesResponse
+    # TODO: Handle 'response' of type ObjectiveSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchMilestonesErrorBody
 ```
@@ -9191,10 +9191,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9204,17 +9204,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchMilestonesResponse](shortcut_software/models/api_v3_search_milestones_response.py)</code> -- Resource
+**OnSuccess**: <code>[ObjectiveSearchResults](shortcut/models/objective_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchMilestonesErrorBody](shortcut_software/errors/search_milestones_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchMilestonesErrorBody](shortcut/errors/search_milestones_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchMilestones400ErrorSearchMilestones](shortcut_software/models/api_v3_search_milestones400_error_search_milestones.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9225,7 +9225,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_objectives(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchObjectivesResponse</code></summary>
+<summary><code>def search_objectives(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ObjectiveSearchResults</code></summary>
 
 <dl>
 <dd>
@@ -9250,7 +9250,7 @@ Search Objectives lets you search Objectives based on desired parameters. Since 
 ```python
 try:
     response = client.search.search_objectives("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchObjectivesResponse
+    # TODO: Handle 'response' of type ObjectiveSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchObjectivesErrorBody
 ```
@@ -9260,7 +9260,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_objectives("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchObjectivesResponse
+    # TODO: Handle 'response' of type ObjectiveSearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchObjectivesErrorBody
 ```
@@ -9277,10 +9277,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9290,17 +9290,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchObjectivesResponse](shortcut_software/models/api_v3_search_objectives_response.py)</code> -- Resource
+**OnSuccess**: <code>[ObjectiveSearchResults](shortcut/models/objective_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchObjectivesErrorBody](shortcut_software/errors/search_objectives_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchObjectivesErrorBody](shortcut/errors/search_objectives_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchObjectives400ErrorSearchObjectives](shortcut_software/models/api_v3_search_objectives400_error_search_objectives.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9311,7 +9311,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_stories(query: str, *, page_size: int | None = None, detail: DetailVariantZatlyhOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV3SearchStoriesResponse</code></summary>
+<summary><code>def search_stories(query: str, *, page_size: int | None = None, detail: DetailOrStr | None = None, next_: str | None = None, entity_types: list[EntityTypeOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> StorySearchResults</code></summary>
 
 <dl>
 <dd>
@@ -9336,7 +9336,7 @@ Search Stories lets you search Stories based on desired parameters. Since orderi
 ```python
 try:
     response = client.search.search_stories("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchStoriesResponse
+    # TODO: Handle 'response' of type StorySearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchStoriesErrorBody
 ```
@@ -9346,7 +9346,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.search.search_stories("some example string")
-    # TODO: Handle 'response' of type ApiV3SearchStoriesResponse
+    # TODO: Handle 'response' of type StorySearchResults
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchStoriesErrorBody
 ```
@@ -9363,10 +9363,10 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | See our help center article on [search operators](https://help.shortcut.com/hc/en-us/articles/360000046646-Search-Operators) |
 | <code>page_size</code> | <code>int \| None</code> | The number of search results to include in a page. Minimum of 1 and maximum of 250.<br>**Default**: <code>None</code> |
-| <code>detail</code> | <code>[DetailVariantZatlyhOrStr](shortcut_software/models/enums/detail_variant_zatlyh.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
+| <code>detail</code> | <code>[DetailOrStr](shortcut/models/enums/detail.py) \| None</code> | The amount of detail included in each result item.<br>   "full" will include all descriptions and comments and more fields on<br>   related items such as pull requests, branches and tasks.<br>   "slim" omits larger fulltext fields such as descriptions and comments<br>   and only references related items by id.<br>   The default is "full".<br>**Default**: <code>None</code> |
 | <code>next_</code> | <code>str \| None</code> | The next page token.<br>**Default**: <code>None</code> |
-| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut_software/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>entity_types</code> | <code>list&#91;[EntityTypeOrStr](shortcut/models/enums/entity_type.py)&#93; \| None</code> | A collection of entity_types to search. Defaults to story and epic. Supports: epic, iteration, objective, story.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9376,17 +9376,17 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3SearchStoriesResponse](shortcut_software/models/api_v3_search_stories_response.py)</code> -- Resource
+**OnSuccess**: <code>[StorySearchResults](shortcut/models/story_search_results.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[SearchStoriesErrorBody](shortcut_software/errors/search_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[SearchStoriesErrorBody](shortcut/errors/search_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ApiV3SearchStories400ErrorSearchStories](shortcut_software/models/api_v3_search_stories400_error_search_stories.py)</code> |
-| 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400 | <code>[MaxSearchResultsExceededError](shortcut/models/max_search_results_exceeded_error.py)</code> |
+| 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9396,9 +9396,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 </details>
 
-## StoriesApi
+## Stories
 
-> Source: [StoriesApi](shortcut_software/apis/stories_api.py)
+> Source: [Stories](shortcut/apis/stories.py)
 
 <details>
 <summary><code>def create_multiple_stories(body: CreateStories | CreateStoriesDict, *, request_options: RequestOptionsOrDict | None = None) -> list[StorySlim]</code></summary>
@@ -9425,7 +9425,7 @@ Create Multiple Stories allows you to create multiple stories in a single reques
 
 ```python
 try:
-    response = client.stories_api.create_multiple_stories(
+    response = client.stories.create_multiple_stories(
         CreateStories(stories=[CreateStoryParams(name="some example string")])
     )
     # TODO: Handle 'response' of type list[StorySlim]
@@ -9437,7 +9437,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_multiple_stories(
+    response = await async_client.stories.create_multiple_stories(
         CreateStories(stories=[CreateStoryParams(name="some example string")])
     )
     # TODO: Handle 'response' of type list[StorySlim]
@@ -9455,8 +9455,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateStories](shortcut_software/models/create_stories.py) \| [CreateStoriesDict](shortcut_software/models/create_stories.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateStories](shortcut/models/create_stories.py) \| [CreateStoriesDict](shortcut/models/create_stories.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9466,16 +9466,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateMultipleStoriesErrorBody](shortcut_software/errors/create_multiple_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateMultipleStoriesErrorBody](shortcut/errors/create_multiple_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9486,7 +9486,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_story(body: ApiV3StoriesRequest | ApiV3StoriesRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesResponse</code></summary>
+<summary><code>def create_story(body: CreateStoryParams | CreateStoryParamsDict, *, request_options: RequestOptionsOrDict | None = None) -> Story</code></summary>
 
 <dl>
 <dd>
@@ -9511,8 +9511,8 @@ This endpoint requires that either **workflow_state_id** or **project_id** be pr
 
 ```python
 try:
-    response = client.stories_api.create_story(ApiV3StoriesRequest(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = client.stories.create_story(CreateStoryParams(name="some example string"))
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryErrorBody
 ```
@@ -9521,8 +9521,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_story(ApiV3StoriesRequest(name="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = await async_client.stories.create_story(CreateStoryParams(name="some example string"))
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryErrorBody
 ```
@@ -9537,8 +9537,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV3StoriesRequest](shortcut_software/models/api_v3_stories_request.py) \| [ApiV3StoriesRequestDict](shortcut_software/models/api_v3_stories_request.py)</code> | Request parameters for creating a story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateStoryParams](shortcut/models/create_story_params.py) \| [CreateStoryParamsDict](shortcut/models/create_story_params.py)</code> | Request parameters for creating a story. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9548,16 +9548,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesResponse](shortcut_software/models/api_v3_stories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Story](shortcut/models/story.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateStoryErrorBody](shortcut_software/errors/create_story_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateStoryErrorBody](shortcut/errors/create_story_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9568,7 +9568,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_story_comment(story_public_id: int, body: CreateStoryComment | CreateStoryCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesCommentsResponse</code></summary>
+<summary><code>def create_story_comment(story_public_id: int, body: CreateStoryComment | CreateStoryCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> StoryComment</code></summary>
 
 <dl>
 <dd>
@@ -9592,8 +9592,8 @@ Create Comment allows you to create a Comment on any Story.
 
 ```python
 try:
-    response = client.stories_api.create_story_comment(1, CreateStoryComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = client.stories.create_story_comment(1, CreateStoryComment(text="some example string"))
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryCommentErrorBody
 ```
@@ -9602,8 +9602,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_story_comment(1, CreateStoryComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = await async_client.stories.create_story_comment(1, CreateStoryComment(text="some example string"))
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryCommentErrorBody
 ```
@@ -9619,8 +9619,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
-| <code>body</code> | <code>[CreateStoryComment](shortcut_software/models/create_story_comment.py) \| [CreateStoryCommentDict](shortcut_software/models/create_story_comment.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateStoryComment](shortcut/models/create_story_comment.py) \| [CreateStoryCommentDict](shortcut/models/create_story_comment.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9630,16 +9630,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesCommentsResponse](shortcut_software/models/api_v3_stories_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryComment](shortcut/models/story_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateStoryCommentErrorBody](shortcut_software/errors/create_story_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateStoryCommentErrorBody](shortcut/errors/create_story_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9650,7 +9650,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_story_from_template(body: ApiV3StoriesFromTemplateRequest | ApiV3StoriesFromTemplateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesFromTemplateResponse</code></summary>
+<summary><code>def create_story_from_template(body: CreateStoryFromTemplateParams | CreateStoryFromTemplateParamsDict, *, request_options: RequestOptionsOrDict | None = None) -> Story</code></summary>
 
 <dl>
 <dd>
@@ -9674,10 +9674,10 @@ Create Story From Template is used to add a new story derived from a template to
 
 ```python
 try:
-    response = client.stories_api.create_story_from_template(
-        ApiV3StoriesFromTemplateRequest(story_template_id=UUID("00000000-0000-0000-0000-000000000000"))
+    response = client.stories.create_story_from_template(
+        CreateStoryFromTemplateParams(story_template_id=UUID("00000000-0000-0000-0000-000000000000"))
     )
-    # TODO: Handle 'response' of type ApiV3StoriesFromTemplateResponse
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryFromTemplateErrorBody
 ```
@@ -9686,10 +9686,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_story_from_template(
-        ApiV3StoriesFromTemplateRequest(story_template_id=UUID("00000000-0000-0000-0000-000000000000"))
+    response = await async_client.stories.create_story_from_template(
+        CreateStoryFromTemplateParams(story_template_id=UUID("00000000-0000-0000-0000-000000000000"))
     )
-    # TODO: Handle 'response' of type ApiV3StoriesFromTemplateResponse
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryFromTemplateErrorBody
 ```
@@ -9704,8 +9704,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV3StoriesFromTemplateRequest](shortcut_software/models/api_v3_stories_from_template_request.py) \| [ApiV3StoriesFromTemplateRequestDict](shortcut_software/models/api_v3_stories_from_template_request.py)</code> | Request parameters for creating a story from a story template. These parameters are merged with the values derived from the template. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateStoryFromTemplateParams](shortcut/models/create_story_from_template_params.py) \| [CreateStoryFromTemplateParamsDict](shortcut/models/create_story_from_template_params.py)</code> | Request parameters for creating a story from a story template. These parameters are merged with the values derived from the template. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9715,16 +9715,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesFromTemplateResponse](shortcut_software/models/api_v3_stories_from_template_response.py)</code> -- Resource
+**OnSuccess**: <code>[Story](shortcut/models/story.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateStoryFromTemplateErrorBody](shortcut_software/errors/create_story_from_template_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateStoryFromTemplateErrorBody](shortcut/errors/create_story_from_template_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9759,7 +9759,7 @@ Create a reaction to a story comment.
 
 ```python
 try:
-    response = client.stories_api.create_story_reaction(1, 1, CreateOrDeleteStoryReaction(emoji="some example string"))
+    response = client.stories.create_story_reaction(1, 1, CreateOrDeleteStoryReaction(emoji="some example string"))
     # TODO: Handle 'response' of type list[StoryReaction]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryReactionErrorBody
@@ -9769,7 +9769,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_story_reaction(
+    response = await async_client.stories.create_story_reaction(
         1, 1, CreateOrDeleteStoryReaction(emoji="some example string")
     )
     # TODO: Handle 'response' of type list[StoryReaction]
@@ -9789,8 +9789,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>body</code> | <code>[CreateOrDeleteStoryReaction](shortcut_software/models/create_or_delete_story_reaction.py) \| [CreateOrDeleteStoryReactionDict](shortcut_software/models/create_or_delete_story_reaction.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateOrDeleteStoryReaction](shortcut/models/create_or_delete_story_reaction.py) \| [CreateOrDeleteStoryReactionDict](shortcut/models/create_or_delete_story_reaction.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9800,16 +9800,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StoryReaction](shortcut_software/models/story_reaction.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StoryReaction](shortcut/models/story_reaction.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateStoryReactionErrorBody](shortcut_software/errors/create_story_reaction_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateStoryReactionErrorBody](shortcut/errors/create_story_reaction_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9820,7 +9820,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_task(story_public_id: int, body: CreateTask | CreateTaskDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesTasksResponse</code></summary>
+<summary><code>def create_task(story_public_id: int, body: CreateTask | CreateTaskDict, *, request_options: RequestOptionsOrDict | None = None) -> Task</code></summary>
 
 <dl>
 <dd>
@@ -9844,8 +9844,8 @@ Create Task is used to create a new task in a Story.
 
 ```python
 try:
-    response = client.stories_api.create_task(1, CreateTask(description="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = client.stories.create_task(1, CreateTask(description="some example string"))
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateTaskErrorBody
 ```
@@ -9854,8 +9854,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.create_task(1, CreateTask(description="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = await async_client.stories.create_task(1, CreateTask(description="some example string"))
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateTaskErrorBody
 ```
@@ -9871,8 +9871,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Task will be in. |
-| <code>body</code> | <code>[CreateTask](shortcut_software/models/create_task.py) \| [CreateTaskDict](shortcut_software/models/create_task.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateTask](shortcut/models/create_task.py) \| [CreateTaskDict](shortcut/models/create_task.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9882,16 +9882,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesTasksResponse](shortcut_software/models/api_v3_stories_tasks_response.py)</code> -- Resource
+**OnSuccess**: <code>[Task](shortcut/models/task.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateTaskErrorBody](shortcut_software/errors/create_task_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateTaskErrorBody](shortcut/errors/create_task_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -9902,7 +9902,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_multiple_stories(content_type: ContentTypeOrStr, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
+<summary><code>def delete_multiple_stories(body: DeleteStories | DeleteStoriesDict, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
 
 <dl>
 <dd>
@@ -9926,7 +9926,7 @@ Delete Multiple Stories allows you to delete multiple archived stories at once.
 
 ```python
 try:
-    client.stories_api.delete_multiple_stories(ContentType.APPLICATION_JSON)
+    client.stories.delete_multiple_stories(DeleteStories(story_ids=[1]))
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMultipleStoriesErrorBody
 ```
@@ -9935,7 +9935,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.stories_api.delete_multiple_stories(ContentType.APPLICATION_JSON)
+    await async_client.stories.delete_multiple_stories(DeleteStories(story_ids=[1]))
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMultipleStoriesErrorBody
 ```
@@ -9950,8 +9950,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>content_type</code> | <code>[ContentTypeOrStr](shortcut_software/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[DeleteStories](shortcut/models/delete_stories.py) \| [DeleteStoriesDict](shortcut/models/delete_stories.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -9963,14 +9963,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteMultipleStoriesErrorBody](shortcut_software/errors/delete_multiple_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteMultipleStoriesErrorBody](shortcut/errors/delete_multiple_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10005,7 +10005,7 @@ Delete Story can be used to delete any Story.
 
 ```python
 try:
-    client.stories_api.delete_story(1)
+    client.stories.delete_story(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryErrorBody
 ```
@@ -10014,7 +10014,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.stories_api.delete_story(1)
+    await async_client.stories.delete_story(1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryErrorBody
 ```
@@ -10030,7 +10030,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10042,14 +10042,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteStoryErrorBody](shortcut_software/errors/delete_story_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteStoryErrorBody](shortcut/errors/delete_story_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10084,7 +10084,7 @@ Delete a Comment from any story.
 
 ```python
 try:
-    client.stories_api.delete_story_comment(1, 1)
+    client.stories.delete_story_comment(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryCommentErrorBody
 ```
@@ -10093,7 +10093,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.stories_api.delete_story_comment(1, 1)
+    await async_client.stories.delete_story_comment(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryCommentErrorBody
 ```
@@ -10110,7 +10110,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10122,14 +10122,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteStoryCommentErrorBody](shortcut_software/errors/delete_story_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteStoryCommentErrorBody](shortcut/errors/delete_story_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10140,7 +10140,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_story_reaction(story_public_id: int, comment_public_id: int, content_type: ContentTypeOrStr, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
+<summary><code>def delete_story_reaction(story_public_id: int, comment_public_id: int, body: CreateOrDeleteStoryReaction | CreateOrDeleteStoryReactionDict, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
 
 <dl>
 <dd>
@@ -10164,7 +10164,7 @@ Delete a reaction from any story comment.
 
 ```python
 try:
-    client.stories_api.delete_story_reaction(1, 1, ContentType.APPLICATION_JSON)
+    client.stories.delete_story_reaction(1, 1, CreateOrDeleteStoryReaction(emoji="some example string"))
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryReactionErrorBody
 ```
@@ -10173,7 +10173,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.stories_api.delete_story_reaction(1, 1, ContentType.APPLICATION_JSON)
+    await async_client.stories.delete_story_reaction(1, 1, CreateOrDeleteStoryReaction(emoji="some example string"))
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteStoryReactionErrorBody
 ```
@@ -10190,8 +10190,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>content_type</code> | <code>[ContentTypeOrStr](shortcut_software/models/enums/content_type.py)</code> | Value sent with the request. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateOrDeleteStoryReaction](shortcut/models/create_or_delete_story_reaction.py) \| [CreateOrDeleteStoryReactionDict](shortcut/models/create_or_delete_story_reaction.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10203,14 +10203,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteStoryReactionErrorBody](shortcut_software/errors/delete_story_reaction_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteStoryReactionErrorBody](shortcut/errors/delete_story_reaction_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10245,7 +10245,7 @@ Delete Task can be used to delete any previously created Task on a Story.
 
 ```python
 try:
-    client.stories_api.delete_task(1, 1)
+    client.stories.delete_task(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteTaskErrorBody
 ```
@@ -10254,7 +10254,7 @@ except ApiError as e:
 
 ```python
 try:
-    await async_client.stories_api.delete_task(1, 1)
+    await async_client.stories.delete_task(1, 1)
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteTaskErrorBody
 ```
@@ -10271,7 +10271,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The unique ID of the Story this Task is associated with. |
 | <code>task_public_id</code> | <code>int</code> | The unique ID of the Task. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10283,14 +10283,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteTaskErrorBody](shortcut_software/errors/delete_task_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteTaskErrorBody](shortcut/errors/delete_task_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10301,7 +10301,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_story(story_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesResponse</code></summary>
+<summary><code>def get_story(story_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Story</code></summary>
 
 <dl>
 <dd>
@@ -10325,8 +10325,8 @@ Get Story returns information about a chosen Story.
 
 ```python
 try:
-    response = client.stories_api.get_story(1)
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = client.stories.get_story(1)
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryErrorBody
 ```
@@ -10335,8 +10335,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.get_story(1)
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = await async_client.stories.get_story(1)
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryErrorBody
 ```
@@ -10352,7 +10352,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10362,16 +10362,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesResponse](shortcut_software/models/api_v3_stories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Story](shortcut/models/story.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetStoryErrorBody](shortcut_software/errors/get_story_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetStoryErrorBody](shortcut/errors/get_story_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10382,7 +10382,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_story_comment(story_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesCommentsResponse</code></summary>
+<summary><code>def get_story_comment(story_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> StoryComment</code></summary>
 
 <dl>
 <dd>
@@ -10406,8 +10406,8 @@ Get Comment is used to get Comment information.
 
 ```python
 try:
-    response = client.stories_api.get_story_comment(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = client.stories.get_story_comment(1, 1)
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryCommentErrorBody
 ```
@@ -10416,8 +10416,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.get_story_comment(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = await async_client.stories.get_story_comment(1, 1)
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryCommentErrorBody
 ```
@@ -10434,7 +10434,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10444,16 +10444,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesCommentsResponse](shortcut_software/models/api_v3_stories_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryComment](shortcut/models/story_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetStoryCommentErrorBody](shortcut_software/errors/get_story_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetStoryCommentErrorBody](shortcut/errors/get_story_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10464,7 +10464,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_task(story_public_id: int, task_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesTasksResponse</code></summary>
+<summary><code>def get_task(story_public_id: int, task_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Task</code></summary>
 
 <dl>
 <dd>
@@ -10488,8 +10488,8 @@ Returns information about a chosen Task.
 
 ```python
 try:
-    response = client.stories_api.get_task(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = client.stories.get_task(1, 1)
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetTaskErrorBody
 ```
@@ -10498,8 +10498,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.get_task(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = await async_client.stories.get_task(1, 1)
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetTaskErrorBody
 ```
@@ -10516,7 +10516,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The unique ID of the Story this Task is associated with. |
 | <code>task_public_id</code> | <code>int</code> | The unique ID of the Task. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10526,16 +10526,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesTasksResponse](shortcut_software/models/api_v3_stories_tasks_response.py)</code> -- Resource
+**OnSuccess**: <code>[Task](shortcut/models/task.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetTaskErrorBody](shortcut_software/errors/get_task_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetTaskErrorBody](shortcut/errors/get_task_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10570,7 +10570,7 @@ Lists Comments associated with a Story
 
 ```python
 try:
-    response = client.stories_api.list_story_comment(1)
+    response = client.stories.list_story_comment(1)
     # TODO: Handle 'response' of type list[StoryComment]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListStoryCommentErrorBody
@@ -10580,7 +10580,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.list_story_comment(1)
+    response = await async_client.stories.list_story_comment(1)
     # TODO: Handle 'response' of type list[StoryComment]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListStoryCommentErrorBody
@@ -10597,7 +10597,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10607,16 +10607,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StoryComment](shortcut_software/models/story_comment.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StoryComment](shortcut/models/story_comment.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListStoryCommentErrorBody](shortcut_software/errors/list_story_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListStoryCommentErrorBody](shortcut/errors/list_story_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10651,7 +10651,7 @@ List Story Sub tasks returns a list of all Sub-task Stories for a given parent S
 
 ```python
 try:
-    response = client.stories_api.list_story_sub_tasks(1)
+    response = client.stories.list_story_sub_tasks(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListStorySubTasksErrorBody
@@ -10661,7 +10661,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.list_story_sub_tasks(1)
+    response = await async_client.stories.list_story_sub_tasks(1)
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListStorySubTasksErrorBody
@@ -10678,7 +10678,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10688,16 +10688,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListStorySubTasksErrorBody](shortcut_software/errors/list_story_sub_tasks_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListStorySubTasksErrorBody](shortcut/errors/list_story_sub_tasks_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10732,7 +10732,7 @@ Search Stories lets you search Stories based on desired parameters.
 
 ```python
 try:
-    response = client.stories_api.query_stories(SearchStories())
+    response = client.stories.query_stories(SearchStories())
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type QueryStoriesErrorBody
@@ -10742,7 +10742,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.query_stories(SearchStories())
+    response = await async_client.stories.query_stories(SearchStories())
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type QueryStoriesErrorBody
@@ -10758,8 +10758,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[SearchStories](shortcut_software/models/search_stories.py) \| [SearchStoriesDict](shortcut_software/models/search_stories.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[SearchStories](shortcut/models/search_stories.py) \| [SearchStoriesDict](shortcut/models/search_stories.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10769,16 +10769,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[QueryStoriesErrorBody](shortcut_software/errors/query_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[QueryStoriesErrorBody](shortcut/errors/query_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10813,7 +10813,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.stories_api.story_history(1)
+    response = client.stories.story_history(1)
     # TODO: Handle 'response' of type list[History]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StoryHistoryErrorBody
@@ -10823,7 +10823,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.story_history(1)
+    response = await async_client.stories.story_history(1)
     # TODO: Handle 'response' of type list[History]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StoryHistoryErrorBody
@@ -10840,7 +10840,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10850,16 +10850,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[History](shortcut_software/models/history.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[History](shortcut/models/history.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[StoryHistoryErrorBody](shortcut_software/errors/story_history_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[StoryHistoryErrorBody](shortcut/errors/story_history_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10870,7 +10870,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def unlink_comment_thread_from_slack(story_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesCommentsUnlinkFromSlackResponse</code></summary>
+<summary><code>def unlink_comment_thread_from_slack(story_public_id: int, comment_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> StoryComment</code></summary>
 
 <dl>
 <dd>
@@ -10894,8 +10894,8 @@ Unlinks a Comment from its linked Slack thread (Comment replies and Slack replie
 
 ```python
 try:
-    response = client.stories_api.unlink_comment_thread_from_slack(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsUnlinkFromSlackResponse
+    response = client.stories.unlink_comment_thread_from_slack(1, 1)
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UnlinkCommentThreadFromSlackErrorBody
 ```
@@ -10904,8 +10904,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.unlink_comment_thread_from_slack(1, 1)
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsUnlinkFromSlackResponse
+    response = await async_client.stories.unlink_comment_thread_from_slack(1, 1)
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UnlinkCommentThreadFromSlackErrorBody
 ```
@@ -10922,7 +10922,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story to unlink. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment to unlink. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -10932,16 +10932,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesCommentsUnlinkFromSlackResponse](shortcut_software/models/api_v3_stories_comments_unlink_from_slack_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryComment](shortcut/models/story_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UnlinkCommentThreadFromSlackErrorBody](shortcut_software/errors/unlink_comment_thread_from_slack_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UnlinkCommentThreadFromSlackErrorBody](shortcut/errors/unlink_comment_thread_from_slack_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -10976,7 +10976,7 @@ Update Multiple Stories allows you to make changes to numerous stories at once.
 
 ```python
 try:
-    response = client.stories_api.update_multiple_stories(UpdateStories(story_ids=[1]))
+    response = client.stories.update_multiple_stories(UpdateStories(story_ids=[1]))
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMultipleStoriesErrorBody
@@ -10986,7 +10986,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.update_multiple_stories(UpdateStories(story_ids=[1]))
+    response = await async_client.stories.update_multiple_stories(UpdateStories(story_ids=[1]))
     # TODO: Handle 'response' of type list[StorySlim]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMultipleStoriesErrorBody
@@ -11002,8 +11002,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[UpdateStories](shortcut_software/models/update_stories.py) \| [UpdateStoriesDict](shortcut_software/models/update_stories.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateStories](shortcut/models/update_stories.py) \| [UpdateStoriesDict](shortcut/models/update_stories.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11013,16 +11013,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[StorySlim](shortcut_software/models/story_slim.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[StorySlim](shortcut/models/story_slim.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateMultipleStoriesErrorBody](shortcut_software/errors/update_multiple_stories_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateMultipleStoriesErrorBody](shortcut/errors/update_multiple_stories_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11033,7 +11033,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_story(story_public_id: int, body: UpdateStory | UpdateStoryDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesResponse</code></summary>
+<summary><code>def update_story(story_public_id: int, body: UpdateStory | UpdateStoryDict, *, request_options: RequestOptionsOrDict | None = None) -> Story</code></summary>
 
 <dl>
 <dd>
@@ -11057,8 +11057,8 @@ Update Story can be used to update Story properties.
 
 ```python
 try:
-    response = client.stories_api.update_story(1, UpdateStory())
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = client.stories.update_story(1, UpdateStory())
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryErrorBody
 ```
@@ -11067,8 +11067,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.update_story(1, UpdateStory())
-    # TODO: Handle 'response' of type ApiV3StoriesResponse
+    response = await async_client.stories.update_story(1, UpdateStory())
+    # TODO: Handle 'response' of type Story
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryErrorBody
 ```
@@ -11084,8 +11084,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The unique identifier of this story. |
-| <code>body</code> | <code>[UpdateStory](shortcut_software/models/update_story.py) \| [UpdateStoryDict](shortcut_software/models/update_story.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateStory](shortcut/models/update_story.py) \| [UpdateStoryDict](shortcut/models/update_story.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11095,16 +11095,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesResponse](shortcut_software/models/api_v3_stories_response.py)</code> -- Resource
+**OnSuccess**: <code>[Story](shortcut/models/story.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateStoryErrorBody](shortcut_software/errors/update_story_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateStoryErrorBody](shortcut/errors/update_story_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11115,7 +11115,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_story_comment(story_public_id: int, comment_public_id: int, body: UpdateStoryComment | UpdateStoryCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesCommentsResponse</code></summary>
+<summary><code>def update_story_comment(story_public_id: int, comment_public_id: int, body: UpdateStoryComment | UpdateStoryCommentDict, *, request_options: RequestOptionsOrDict | None = None) -> StoryComment</code></summary>
 
 <dl>
 <dd>
@@ -11139,8 +11139,8 @@ Update Comment replaces the text of the existing Comment.
 
 ```python
 try:
-    response = client.stories_api.update_story_comment(1, 1, UpdateStoryComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = client.stories.update_story_comment(1, 1, UpdateStoryComment(text="some example string"))
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryCommentErrorBody
 ```
@@ -11149,8 +11149,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.update_story_comment(1, 1, UpdateStoryComment(text="some example string"))
-    # TODO: Handle 'response' of type ApiV3StoriesCommentsResponse
+    response = await async_client.stories.update_story_comment(1, 1, UpdateStoryComment(text="some example string"))
+    # TODO: Handle 'response' of type StoryComment
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryCommentErrorBody
 ```
@@ -11167,8 +11167,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The ID of the Story that the Comment is in. |
 | <code>comment_public_id</code> | <code>int</code> | The ID of the Comment |
-| <code>body</code> | <code>[UpdateStoryComment](shortcut_software/models/update_story_comment.py) \| [UpdateStoryCommentDict](shortcut_software/models/update_story_comment.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateStoryComment](shortcut/models/update_story_comment.py) \| [UpdateStoryCommentDict](shortcut/models/update_story_comment.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11178,16 +11178,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesCommentsResponse](shortcut_software/models/api_v3_stories_comments_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryComment](shortcut/models/story_comment.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateStoryCommentErrorBody](shortcut_software/errors/update_story_comment_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateStoryCommentErrorBody](shortcut/errors/update_story_comment_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11198,7 +11198,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_task(story_public_id: int, task_public_id: int, body: UpdateTask | UpdateTaskDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoriesTasksResponse</code></summary>
+<summary><code>def update_task(story_public_id: int, task_public_id: int, body: UpdateTask | UpdateTaskDict, *, request_options: RequestOptionsOrDict | None = None) -> Task</code></summary>
 
 <dl>
 <dd>
@@ -11222,8 +11222,8 @@ Update Task can be used to update Task properties.
 
 ```python
 try:
-    response = client.stories_api.update_task(1, 1, UpdateTask())
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = client.stories.update_task(1, 1, UpdateTask())
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateTaskErrorBody
 ```
@@ -11232,8 +11232,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.stories_api.update_task(1, 1, UpdateTask())
-    # TODO: Handle 'response' of type ApiV3StoriesTasksResponse
+    response = await async_client.stories.update_task(1, 1, UpdateTask())
+    # TODO: Handle 'response' of type Task
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateTaskErrorBody
 ```
@@ -11250,8 +11250,8 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>story_public_id</code> | <code>int</code> | The unique identifier of the parent Story. |
 | <code>task_public_id</code> | <code>int</code> | The unique identifier of the Task you wish to update. |
-| <code>body</code> | <code>[UpdateTask](shortcut_software/models/update_task.py) \| [UpdateTaskDict](shortcut_software/models/update_task.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateTask](shortcut/models/update_task.py) \| [UpdateTaskDict](shortcut/models/update_task.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11261,16 +11261,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoriesTasksResponse](shortcut_software/models/api_v3_stories_tasks_response.py)</code> -- Resource
+**OnSuccess**: <code>[Task](shortcut/models/task.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateTaskErrorBody](shortcut_software/errors/update_task_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateTaskErrorBody](shortcut/errors/update_task_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11282,10 +11282,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## StoryLinks
 
-> Source: [StoryLinks](shortcut_software/apis/story_links.py)
+> Source: [StoryLinks](shortcut/apis/story_links.py)
 
 <details>
-<summary><code>def create_story_link(body: CreateStoryLink | CreateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoryLinksResponse</code></summary>
+<summary><code>def create_story_link(body: CreateStoryLink | CreateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None) -> StoryLink</code></summary>
 
 <dl>
 <dd>
@@ -11316,8 +11316,10 @@ The subject story "blocks", "duplicates", or "relates to" the object story. Exam
 
 ```python
 try:
-    response = client.story_links.create_story_link(CreateStoryLink(verb=Verb.BLOCKS, subject_id=1, object_id=1))
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    response = client.story_links.create_story_link(
+        CreateStoryLink(verb=VerbShortcutStoryLinksApi.BLOCKS, subject_id=1, object_id=1)
+    )
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryLinkErrorBody
 ```
@@ -11327,9 +11329,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.story_links.create_story_link(
-        CreateStoryLink(verb=Verb.BLOCKS, subject_id=1, object_id=1)
+        CreateStoryLink(verb=VerbShortcutStoryLinksApi.BLOCKS, subject_id=1, object_id=1)
     )
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateStoryLinkErrorBody
 ```
@@ -11344,8 +11346,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[CreateStoryLink](shortcut_software/models/create_story_link.py) \| [CreateStoryLinkDict](shortcut_software/models/create_story_link.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateStoryLink](shortcut/models/create_story_link.py) \| [CreateStoryLinkDict](shortcut/models/create_story_link.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11355,16 +11357,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoryLinksResponse](shortcut_software/models/api_v3_story_links_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryLink](shortcut/models/story_link.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[CreateStoryLinkErrorBody](shortcut_software/errors/create_story_link_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[CreateStoryLinkErrorBody](shortcut/errors/create_story_link_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11424,7 +11426,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_link_public_id</code> | <code>int</code> | The unique ID of the Story Link. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11436,14 +11438,14 @@ except ApiError as e:
 
 **OnSuccess**: No content
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[DeleteStoryLinkErrorBody](shortcut_software/errors/delete_story_link_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[DeleteStoryLinkErrorBody](shortcut/errors/delete_story_link_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11454,7 +11456,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_story_link(story_link_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoryLinksResponse</code></summary>
+<summary><code>def get_story_link(story_link_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> StoryLink</code></summary>
 
 <dl>
 <dd>
@@ -11479,7 +11481,7 @@ Returns the stories and their relationship for the given Story Link.
 ```python
 try:
     response = client.story_links.get_story_link(1)
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryLinkErrorBody
 ```
@@ -11489,7 +11491,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.story_links.get_story_link(1)
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStoryLinkErrorBody
 ```
@@ -11505,7 +11507,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_link_public_id</code> | <code>int</code> | The unique ID of the Story Link. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11515,16 +11517,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoryLinksResponse](shortcut_software/models/api_v3_story_links_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryLink](shortcut/models/story_link.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetStoryLinkErrorBody](shortcut_software/errors/get_story_link_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetStoryLinkErrorBody](shortcut/errors/get_story_link_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11535,7 +11537,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_story_link(story_link_public_id: int, body: UpdateStoryLink | UpdateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3StoryLinksResponse</code></summary>
+<summary><code>def update_story_link(story_link_public_id: int, body: UpdateStoryLink | UpdateStoryLinkDict, *, request_options: RequestOptionsOrDict | None = None) -> StoryLink</code></summary>
 
 <dl>
 <dd>
@@ -11560,7 +11562,7 @@ Updates the stories and/or the relationship for the given Story Link.
 ```python
 try:
     response = client.story_links.update_story_link(1, UpdateStoryLink())
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryLinkErrorBody
 ```
@@ -11570,7 +11572,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.story_links.update_story_link(1, UpdateStoryLink())
-    # TODO: Handle 'response' of type ApiV3StoryLinksResponse
+    # TODO: Handle 'response' of type StoryLink
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateStoryLinkErrorBody
 ```
@@ -11586,8 +11588,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>story_link_public_id</code> | <code>int</code> | The unique ID of the Story Link. |
-| <code>body</code> | <code>[UpdateStoryLink](shortcut_software/models/update_story_link.py) \| [UpdateStoryLinkDict](shortcut_software/models/update_story_link.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdateStoryLink](shortcut/models/update_story_link.py) \| [UpdateStoryLinkDict](shortcut/models/update_story_link.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11597,16 +11599,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3StoryLinksResponse](shortcut_software/models/api_v3_story_links_response.py)</code> -- Resource
+**OnSuccess**: <code>[StoryLink](shortcut/models/story_link.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[UpdateStoryLinkErrorBody](shortcut_software/errors/update_story_link_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[UpdateStoryLinkErrorBody](shortcut/errors/update_story_link_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11618,10 +11620,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Workflows
 
-> Source: [Workflows](shortcut_software/apis/workflows.py)
+> Source: [Workflows](shortcut/apis/workflows.py)
 
 <details>
-<summary><code>def get_workflow(workflow_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiV3WorkflowsResponse</code></summary>
+<summary><code>def get_workflow(workflow_public_id: int, *, request_options: RequestOptionsOrDict | None = None) -> Workflow</code></summary>
 
 <dl>
 <dd>
@@ -11646,7 +11648,7 @@ Get Workflow returns information about a chosen Workflow.
 ```python
 try:
     response = client.workflows.get_workflow(1)
-    # TODO: Handle 'response' of type ApiV3WorkflowsResponse
+    # TODO: Handle 'response' of type Workflow
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWorkflowErrorBody
 ```
@@ -11656,7 +11658,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.workflows.get_workflow(1)
-    # TODO: Handle 'response' of type ApiV3WorkflowsResponse
+    # TODO: Handle 'response' of type Workflow
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWorkflowErrorBody
 ```
@@ -11672,7 +11674,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workflow_public_id</code> | <code>int</code> | The ID of the Workflow. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11682,16 +11684,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV3WorkflowsResponse](shortcut_software/models/api_v3_workflows_response.py)</code> -- Resource
+**OnSuccess**: <code>[Workflow](shortcut/models/workflow.py)</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[GetWorkflowErrorBody](shortcut_software/errors/get_workflow_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[GetWorkflowErrorBody](shortcut/errors/get_workflow_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -11752,7 +11754,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut_software/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](shortcut/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -11762,16 +11764,16 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Workflow](shortcut_software/models/workflow.py)&#93;</code> -- Resource
+**OnSuccess**: <code>list&#91;[Workflow](shortcut/models/workflow.py)&#93;</code> -- Resource
 
-**OnError**: <code>[ApiError](shortcut_software/core/exceptions.py)&#91;[ListWorkflowsErrorBody](shortcut_software/errors/list_workflows_error.py)&#93;</code>
+**OnError**: <code>[ApiError](shortcut/core/exceptions.py)&#91;[ListWorkflowsErrorBody](shortcut/errors/list_workflows_error.py)&#93;</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 422 | <code>[RawError](shortcut_software/core/results.py)</code> |
-| anything unmapped | <code>[RawError](shortcut_software/core/results.py)</code> |
+| 400, 404, 422 | <code>[RawError](shortcut/core/results.py)</code> |
+| anything unmapped | <code>[RawError](shortcut/core/results.py)</code> |
 
 </dd>
 </dl>

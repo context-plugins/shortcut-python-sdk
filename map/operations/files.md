@@ -2,7 +2,7 @@
 
 # Files — operations
 
-Accessor: `client.files` · Source: `shortcut_software/apis/files.py` · 5 operations
+Accessor: `client.files` · Source: `shortcut/apis/files.py` · 5 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteFileErrorBody` | `shortcut_software/errors/delete_file_error.py` |
+| `DeleteFileErrorBody` | `shortcut/errors/delete_file_error.py` |
 
 ### client.files.get_file
 
@@ -29,15 +29,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_file(file_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `file_public_id`
 - **Params**: `file_public_id` — path `file-public-id`
-- **Returns (parsed)**: `ApiV3FilesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3FilesResponse, GetFileErrorBody]`
+- **Returns (parsed)**: `UploadedFile`
+- **Returns (raw)**: `ApiResult[UploadedFile, GetFileErrorBody]`
 - **Error**: `GetFileErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3FilesResponse` | `shortcut_software/models/api_v3_files_response.py` |
-| `GetFileErrorBody` | `shortcut_software/errors/get_file_error.py` |
+| `UploadedFile` | `shortcut/models/uploaded_file.py` |
+| `GetFileErrorBody` | `shortcut/errors/get_file_error.py` |
 
 ### client.files.list_files
 
@@ -51,8 +51,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UploadedFile` | `shortcut_software/models/uploaded_file.py` |
-| `ListFilesErrorBody` | `shortcut_software/errors/list_files_error.py` |
+| `UploadedFile` | `shortcut/models/uploaded_file.py` |
+| `ListFilesErrorBody` | `shortcut/errors/list_files_error.py` |
 
 ### client.files.update_file
 
@@ -61,17 +61,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_file(file_public_id: int, body: UpdateFile | UpdateFileDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `file_public_id`, `body`
 - **Params**: `file_public_id` — path `file-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3FilesResponse`
-- **Returns (raw)**: `ApiResult[ApiV3FilesResponse, UpdateFileErrorBody]`
+- **Returns (parsed)**: `UploadedFile`
+- **Returns (raw)**: `ApiResult[UploadedFile, UpdateFileErrorBody]`
 - **Error**: `UpdateFileErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateFile` | `shortcut_software/models/update_file.py` |
-| `UpdateFileDict` | `shortcut_software/models/update_file.py` |
-| `ApiV3FilesResponse` | `shortcut_software/models/api_v3_files_response.py` |
-| `UpdateFileErrorBody` | `shortcut_software/errors/update_file_error.py` |
+| `UpdateFile` | `shortcut/models/update_file.py` |
+| `UpdateFileDict` | `shortcut/models/update_file.py` |
+| `UploadedFile` | `shortcut/models/uploaded_file.py` |
+| `UpdateFileErrorBody` | `shortcut/errors/update_file_error.py` |
 
 ### client.files.upload_files
 
@@ -87,6 +87,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UploadedFile` | `shortcut_software/models/uploaded_file.py` |
-| `UploadFilesErrorBody` | `shortcut_software/errors/upload_files_error.py` |
+| `UploadedFile` | `shortcut/models/uploaded_file.py` |
+| `UploadFilesErrorBody` | `shortcut/errors/upload_files_error.py` |
 

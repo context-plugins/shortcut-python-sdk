@@ -2,7 +2,7 @@
 
 # CustomFields — operations
 
-Accessor: `client.custom_fields` · Source: `shortcut_software/apis/custom_fields.py` · 4 operations
+Accessor: `client.custom_fields` · Source: `shortcut/apis/custom_fields.py` · 4 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteCustomFieldErrorBody` | `shortcut_software/errors/delete_custom_field_error.py` |
+| `DeleteCustomFieldErrorBody` | `shortcut/errors/delete_custom_field_error.py` |
 
 ### client.custom_fields.get_custom_field
 
@@ -36,8 +36,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CustomField` | `shortcut_software/models/custom_field.py` |
-| `GetCustomFieldErrorBody` | `shortcut_software/errors/get_custom_field_error.py` |
+| `CustomField` | `shortcut/models/custom_field.py` |
+| `GetCustomFieldErrorBody` | `shortcut/errors/get_custom_field_error.py` |
 
 ### client.custom_fields.list_custom_fields
 
@@ -51,8 +51,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CustomField` | `shortcut_software/models/custom_field.py` |
-| `ListCustomFieldsErrorBody` | `shortcut_software/errors/list_custom_fields_error.py` |
+| `CustomField` | `shortcut/models/custom_field.py` |
+| `ListCustomFieldsErrorBody` | `shortcut/errors/list_custom_fields_error.py` |
 
 ### client.custom_fields.update_custom_field
 
@@ -64,13 +64,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `CustomField`
 - **Returns (raw)**: `ApiResult[CustomField, UpdateCustomFieldErrorBody]`
 - **Error**: `UpdateCustomFieldErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiV3CustomFields409ErrorUpdateCustomField` [409] · `RawError` [400, 404, 422, anything unmapped]
+- **Error arms**: `DataConflictError` [409] · `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateCustomField` | `shortcut_software/models/update_custom_field.py` |
-| `UpdateCustomFieldDict` | `shortcut_software/models/update_custom_field.py` |
-| `CustomField` | `shortcut_software/models/custom_field.py` |
-| `UpdateCustomFieldErrorBody` | `shortcut_software/errors/update_custom_field_error.py` |
-| `ApiV3CustomFields409ErrorUpdateCustomField` | `shortcut_software/models/api_v3_custom_fields409_error_update_custom_field.py` |
+| `UpdateCustomField` | `shortcut/models/update_custom_field.py` |
+| `UpdateCustomFieldDict` | `shortcut/models/update_custom_field.py` |
+| `CustomField` | `shortcut/models/custom_field.py` |
+| `UpdateCustomFieldErrorBody` | `shortcut/errors/update_custom_field_error.py` |
+| `DataConflictError` | `shortcut/models/data_conflict_error.py` |
 

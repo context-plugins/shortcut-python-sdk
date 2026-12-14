@@ -2,7 +2,7 @@
 
 # Projects — operations
 
-Accessor: `client.projects` · Source: `shortcut_software/apis/projects.py` · 6 operations
+Accessor: `client.projects` · Source: `shortcut/apis/projects.py` · 6 operations
 
 Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
@@ -13,17 +13,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_project(body: CreateProject | CreateProjectDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `ApiV3ProjectsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3ProjectsResponse, CreateProjectErrorBody]`
+- **Returns (parsed)**: `Project`
+- **Returns (raw)**: `ApiResult[Project, CreateProjectErrorBody]`
 - **Error**: `CreateProjectErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CreateProject` | `shortcut_software/models/create_project.py` |
-| `CreateProjectDict` | `shortcut_software/models/create_project.py` |
-| `ApiV3ProjectsResponse` | `shortcut_software/models/api_v3_projects_response.py` |
-| `CreateProjectErrorBody` | `shortcut_software/errors/create_project_error.py` |
+| `CreateProject` | `shortcut/models/create_project.py` |
+| `CreateProjectDict` | `shortcut/models/create_project.py` |
+| `Project` | `shortcut/models/project.py` |
+| `CreateProjectErrorBody` | `shortcut/errors/create_project_error.py` |
 
 ### client.projects.delete_project
 
@@ -39,7 +39,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeleteProjectErrorBody` | `shortcut_software/errors/delete_project_error.py` |
+| `DeleteProjectErrorBody` | `shortcut/errors/delete_project_error.py` |
 
 ### client.projects.get_project
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_project(project_public_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `project_public_id`
 - **Params**: `project_public_id` — path `project-public-id`
-- **Returns (parsed)**: `ApiV3ProjectsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3ProjectsResponse, GetProjectErrorBody]`
+- **Returns (parsed)**: `Project`
+- **Returns (raw)**: `ApiResult[Project, GetProjectErrorBody]`
 - **Error**: `GetProjectErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV3ProjectsResponse` | `shortcut_software/models/api_v3_projects_response.py` |
-| `GetProjectErrorBody` | `shortcut_software/errors/get_project_error.py` |
+| `Project` | `shortcut/models/project.py` |
+| `GetProjectErrorBody` | `shortcut/errors/get_project_error.py` |
 
 ### client.projects.list_projects
 
@@ -70,8 +70,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Project` | `shortcut_software/models/project.py` |
-| `ListProjectsErrorBody` | `shortcut_software/errors/list_projects_error.py` |
+| `Project` | `shortcut/models/project.py` |
+| `ListProjectsErrorBody` | `shortcut/errors/list_projects_error.py` |
 
 ### client.projects.list_stories
 
@@ -87,8 +87,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StorySlim` | `shortcut_software/models/story_slim.py` |
-| `ListStoriesErrorBody` | `shortcut_software/errors/list_stories_error.py` |
+| `StorySlim` | `shortcut/models/story_slim.py` |
+| `ListStoriesErrorBody` | `shortcut/errors/list_stories_error.py` |
 
 ### client.projects.update_project
 
@@ -97,15 +97,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_project(project_public_id: int, body: UpdateProject | UpdateProjectDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `project_public_id`, `body`
 - **Params**: `project_public_id` — path `project-public-id` · `body` — JSON body
-- **Returns (parsed)**: `ApiV3ProjectsResponse`
-- **Returns (raw)**: `ApiResult[ApiV3ProjectsResponse, UpdateProjectErrorBody]`
+- **Returns (parsed)**: `Project`
+- **Returns (raw)**: `ApiResult[Project, UpdateProjectErrorBody]`
 - **Error**: `UpdateProjectErrorBody` — **Case A (typed)**
 - **Error arms**: `RawError` [400, 404, 422, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UpdateProject` | `shortcut_software/models/update_project.py` |
-| `UpdateProjectDict` | `shortcut_software/models/update_project.py` |
-| `ApiV3ProjectsResponse` | `shortcut_software/models/api_v3_projects_response.py` |
-| `UpdateProjectErrorBody` | `shortcut_software/errors/update_project_error.py` |
+| `UpdateProject` | `shortcut/models/update_project.py` |
+| `UpdateProjectDict` | `shortcut/models/update_project.py` |
+| `Project` | `shortcut/models/project.py` |
+| `UpdateProjectErrorBody` | `shortcut/errors/update_project_error.py` |
 
